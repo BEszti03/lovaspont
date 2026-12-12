@@ -1,10 +1,6 @@
-image: lovaspont/api:6b618b8
-docker image id: sha256:e4d18a2096279a6f9a8350b7585ac087292b797dafc4dc0eb309cc70fa52893e
-docker.io/lovaspont/api:08991b62aba2                                                               application/vnd.oci.image.manifest.v1+json                sha256:8d08a2a29c71a9324249866df935d6ebe2eaa7a72093b2de74b86fba3a701528 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
-docker.io/lovaspont/api:44688d00d07a                                                               application/vnd.oci.image.manifest.v1+json                sha256:5dea078c541f2444c028d40f13e22ac0f42583b3cec929b679ebc0eb11195d30 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
-docker.io/lovaspont/api:6b618b8                                                                    application/vnd.oci.image.manifest.v1+json                sha256:4981f70d259d9b253364100e5a17441ae1dafcc18d545c6e5583f0e1519e9a5d 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
-docker.io/lovaspont/api:f89faa22b64c                                                               application/vnd.oci.image.manifest.v1+json                sha256:e2564d99340a3a4e4897fe4182c910ee6b7938f5bb8caea6f8c0cc6ca0bb574c 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
-docker.io/lovaspont/api:v0.1.0                                                                     application/vnd.oci.image.manifest.v1+json                sha256:b19cb986151f791040a580ccd5c46950a50175eab70b2d96d6a96b98bde4c7b6 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
+deployed image: lovaspont/api:1afc2f2
+docker image id: sha256:16d607458145207088f16b6a712dc4fe2153cdb3acd8c92053481c41fe3efc73
+docker.io/lovaspont/api:1afc2f2                                                                    application/vnd.oci.image.manifest.v1+json                sha256:cb16b5166bc7d9f4821a4a442dafd8b919a190e6bdb1e706646bbeb0924c3550 202.1 MiB linux/amd64                                                                                            io.cri-containerd.image=managed                                 
 
-lovaspont/api:6b618b8
-lovaspont/api:6b618b8
+staging deployment image: lovaspont/api:1afc2f2
+production deployment image: lovaspont/api:1afc2f2

@@ -1,5 +1,5 @@
 NAME                  SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
 api-production-like   Synced        Healthy         33e0f9f9b4ceea4c67d7676130010ba28f28462f   c4
 api-staging           Synced        Healthy         33e0f9f9b4ceea4c67d7676130010ba28f28462f   c4
-lovaspont-prod        Synced        Healthy         a1f73f9844b85311455669a5caa901dfa08851e6   lovaspont
-lovaspont-staging     Synced        Healthy         a1f73f9844b85311455669a5caa901dfa08851e6   lovaspont
+lovaspont-prod        Synced        Healthy         cbfab30b6a7fd14bc3e786ed9e5d1971b4ae6cb5   lovaspont
+lovaspont-staging     Synced        Healthy         2321168ddd124ce71296b085e8896bdaf4e37ab0   lovaspont

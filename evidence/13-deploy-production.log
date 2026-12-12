@@ -1,23 +1,24 @@
-=== deploy production / 6b618b8 ===
+=== deploy production / 1afc2f2 ===
 namespace: lovaspont-prod
 app: lovaspont-prod
-build skipped (SKIP_BUILD=1), tag=6b618b8
-updated deploy/overlays/production/kustomization.yaml: name=lovaspont/api tag=6b618b8 digest=None
-[main caa9dc1] deploy(production): image lovaspont/api:6b618b8
+build skipped (SKIP_BUILD=1), tag=1afc2f2
+updated deploy/overlays/production/kustomization.yaml: name=lovaspont/api tag=1afc2f2 digest=None
+[main cbfab30] deploy(production): image lovaspont/api:1afc2f2
  1 file changed, 1 insertion(+), 1 deletion(-)
 To git://localhost:9419/lovaspont.git
-   b9f25ca..caa9dc1  HEAD -> main
-argo: sync=Synced health=Healthy revision=6b618b83a704 image=lovaspont/api:08991b62aba2
-argo: sync=Synced health=Progressing revision=caa9dc150d4b image=lovaspont/api:6b618b8
-argo: sync=Synced health=Progressing revision=caa9dc150d4b image=lovaspont/api:6b618b8
-argo: sync=Synced health=Healthy revision=caa9dc150d4b image=lovaspont/api:6b618b8
+   2321168..cbfab30  HEAD -> main
+argo: sync=Synced health=Healthy revision=a1f73f9844b8 image=lovaspont/api:6b618b8
+argo: sync=Synced health=Progressing revision=cbfab30b6a7f image=lovaspont/api:1afc2f2
+argo: sync=Synced health=Progressing revision=cbfab30b6a7f image=lovaspont/api:1afc2f2
+argo: sync=Synced health=Progressing revision=cbfab30b6a7f image=lovaspont/api:1afc2f2
+argo: sync=Synced health=Healthy revision=cbfab30b6a7f image=lovaspont/api:1afc2f2
 deployment "api" successfully rolled out
-running image: lovaspont/api:6b618b8
+running image: lovaspont/api:1afc2f2
 rollout ok; smoke teszt port-forwarddal
 smoke: http://127.0.0.1:18080
 {"status":"ok","database":"ok","version":"0.1.0"}
 GET /horses: ok
 GET /bookings: ok
 GET /metrics: ok
-smoke passed at 2026-12-12T22:32:44+01:00
-=== deploy production sikeres: 6b618b8 (2026-12-12T22:32:44+01:00) ===
+smoke passed at 2026-12-12T22:42:50+01:00
+=== deploy production sikeres: 1afc2f2 (2026-12-12T22:42:50+01:00) ===

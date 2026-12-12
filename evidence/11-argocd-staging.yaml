@@ -4,10 +4,10 @@ metadata:
   creationTimestamp: "2026-12-12T21:12:21Z"
   finalizers:
   - resources-finalizer.argocd.argoproj.io
-  generation: 100
+  generation: 110
   name: lovaspont-staging
   namespace: argocd
-  resourceVersion: "91606"
+  resourceVersion: "92212"
   uid: e85982b3-13fb-4e05-bd2e-fad309d8565b
 spec:
   destination:
@@ -35,19 +35,9 @@ spec:
 status:
   controllerNamespace: argocd
   health:
-    lastTransitionTime: "2026-12-12T21:35:44Z"
+    lastTransitionTime: "2026-12-12T21:41:59Z"
     status: Healthy
   history:
-  - deployStartedAt: "2026-12-12T21:13:04Z"
-    deployedAt: "2026-12-12T21:13:05Z"
-    id: 1
-    initiatedBy:
-      automated: true
-    revision: 3c6d9aec537c6d67e478245f8bab88a9fecef256
-    source:
-      path: deploy/overlays/staging
-      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
-      targetRevision: main
   - deployStartedAt: "2026-12-12T21:13:57Z"
     deployedAt: "2026-12-12T21:13:57Z"
     id: 2
@@ -138,8 +128,18 @@ status:
       path: deploy/overlays/staging
       repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
       targetRevision: main
+  - deployStartedAt: "2026-12-12T21:41:38Z"
+    deployedAt: "2026-12-12T21:41:39Z"
+    id: 11
+    initiatedBy:
+      automated: true
+    revision: 2321168ddd124ce71296b085e8896bdaf4e37ab0
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
   operationState:
-    finishedAt: "2026-12-12T21:35:43Z"
+    finishedAt: "2026-12-12T21:41:39Z"
     message: successfully synced (all tasks run)
     operation:
       initiatedBy:
@@ -152,7 +152,7 @@ status:
         limit: 3
       sync:
         prune: true
-        revision: a1f73f9844b85311455669a5caa901dfa08851e6
+        revision: 2321168ddd124ce71296b085e8896bdaf4e37ab0
         source:
           path: deploy/overlays/staging
           repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
@@ -161,7 +161,7 @@ status:
         - CreateNamespace=true
         - PrunePropagationPolicy=foreground
     phase: Succeeded
-    startedAt: "2026-12-12T21:35:43Z"
+    startedAt: "2026-12-12T21:41:38Z"
     syncResult:
       resources:
       - group: policy
@@ -194,8 +194,8 @@ status:
       - group: ""
         hookPhase: Running
         kind: Service
-        message: service/api unchanged
-        name: api
+        message: service/postgres unchanged
+        name: postgres
         namespace: lovaspont-staging
         status: Synced
         syncPhase: Sync
@@ -203,8 +203,8 @@ status:
       - group: ""
         hookPhase: Running
         kind: Service
-        message: service/postgres unchanged
-        name: postgres
+        message: service/api unchanged
+        name: api
         namespace: lovaspont-staging
         status: Synced
         syncPhase: Sync
@@ -212,7 +212,7 @@ status:
       - group: apps
         hookPhase: Running
         images:
-        - lovaspont/api:6b618b8
+        - lovaspont/api:1afc2f2
         kind: Deployment
         message: deployment.apps/api configured
         name: api
@@ -231,12 +231,12 @@ status:
         status: Synced
         syncPhase: Sync
         version: v1
-      revision: a1f73f9844b85311455669a5caa901dfa08851e6
+      revision: 2321168ddd124ce71296b085e8896bdaf4e37ab0
       source:
         path: deploy/overlays/staging
         repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
         targetRevision: main
-  reconciledAt: "2026-12-12T21:35:43Z"
+  reconciledAt: "2026-12-12T21:41:39Z"
   resourceHealthSource: appTree
   resources:
   - kind: ConfigMap
@@ -281,7 +281,7 @@ status:
   sourceType: Kustomize
   summary:
     images:
-    - lovaspont/api:6b618b8
+    - lovaspont/api:1afc2f2
     - postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
   sync:
     comparedTo:
@@ -292,5 +292,5 @@ status:
         path: deploy/overlays/staging
         repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
         targetRevision: main
-    revision: a1f73f9844b85311455669a5caa901dfa08851e6
+    revision: 2321168ddd124ce71296b085e8896bdaf4e37ab0
     status: Synced

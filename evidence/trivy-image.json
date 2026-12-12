@@ -3,14 +3,14 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a26c31-99d0-7843-b47f-12f3648ad332",
-  "CreatedAt": "2026-12-12T22:38:39.696546273+01:00",
-  "ArtifactID": "sha256:8aaea0026b26183757eb93b8647ef764a6af816f8fa9a86a8c6893f5015b803c",
-  "ArtifactName": "lovaspont/api:a1f73f9844b8",
+  "ReportID": "01a26c36-1614-71cd-b618-a1df6babfe2d",
+  "CreatedAt": "2026-12-12T22:43:33.652123553+01:00",
+  "ArtifactID": "sha256:ca0bdfd087463c9362233a5a42431bd112c6167b23624e852b158043592f9890",
+  "ArtifactName": "lovaspont/api:d1a4081b8efd",
   "ArtifactType": "container_image",
   "Results": [
     {
-      "Target": "lovaspont/api:a1f73f9844b8 (debian 13.8)",
+      "Target": "lovaspont/api:d1a4081b8efd (debian 13.8)",
       "Class": "os-pkgs",
       "Type": "debian",
       "Packages": [
