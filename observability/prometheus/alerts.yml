@@ -1,0 +1,58 @@
+groups:
+  - name: lovaspont-slo
+    interval: 10s
+    rules:
+      - record: lovaspont:http_request:rate5m
+        expr: sum(rate(http_requests_total[5m]))
+
+      - record: lovaspont:booking_error:ratio5m
+        expr: |
+          sum(rate(http_requests_total{handler="/bookings",status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(http_requests_total{handler="/bookings"}[5m])), 0.001)
+
+      - record: lovaspont:booking_latency:p99_5m
+        expr: |
+          histogram_quantile(
+            0.99,
+            sum(rate(http_request_duration_seconds_bucket{handler="/bookings"}[5m])) by (le)
+          )
+
+      - record: lovaspont:booking_error_budget:burn_rate5m
+        expr: lovaspont:booking_error:ratio5m / 0.005
+
+  - name: lovaspont-alerts
+    rules:
+      - alert: LovasPontApiDown
+        expr: up{job="lovaspont-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "A LovasPont API nem elérhető"
+          description: "A Prometheus legalább 30 másodperce nem tudja scrape-elni az API-t."
+
+      - alert: LovasPontHighErrorBudgetBurn
+        expr: |
+          lovaspont:booking_error_budget:burn_rate5m > 14.4
+          and
+          sum(increase(http_requests_total{handler="/bookings",status=~"5.."}[5m])) > 3
+        for: 1m
+        labels:
+          severity: critical
+          slo: booking-success-99.5
+        annotations:
+          summary: "POST /bookings: magas hibakeret-égetési arány"
+          description: >
+            A hibakeret 14.4x-os tempóban fogy (30 napos 99.5%-os SLO).
+            Áramköri megszakító vagy visszagörgetés szükséges.
+
+      - alert: LovasPontBookingLatencyHigh
+        expr: lovaspont:booking_latency:p99_5m > 0.5
+        for: 2m
+        labels:
+          severity: warning
+          slo: booking-latency-p99-500ms
+        annotations:
+          summary: "POST /bookings p99 latencia > 500 ms"
+          description: "A 99. percentilis latencia 2 perce meghaladja az 500 ms-os SLO-t."
