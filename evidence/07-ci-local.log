@@ -4,12 +4,12 @@ All checks passed!
 23 files already formatted
 .venv/bin/pytest tests/unit -q
 ........                                                                 [100%]
-8 passed in 0.02s
+8 passed in 0.01s
 docker compose up -d db
  Container lovaspont-db-1 Running 
 DATABASE_URL=postgresql+psycopg://lovaspont:lovaspont_dev_only@localhost:5432/lovaspont_test .venv/bin/pytest tests/integration -q
-.........                                                                [100%]
-9 passed in 1.43s
+..........                                                               [100%]
+10 passed in 1.46s
 docker compose up -d --build
  Image lovaspont/api:dev Building 
  Image lovaspont/api:dev Building 
@@ -22,7 +22,7 @@ docker compose up -d --build
 #2 DONE 0.0s
 
 #3 [migrate] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
-#3 DONE 1.3s
+#3 DONE 0.8s
 
 #4 [api] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 #4 CACHED
@@ -54,59 +54,59 @@ docker compose up -d --build
 #11 DONE 0.0s
 
 #12 [migrate internal] load build context
-#12 transferring context: 32.73kB done
+#12 transferring context: 2.17kB done
 #12 DONE 0.0s
 
-#13 [api runtime 3/7] WORKDIR /app
+#13 [api runtime 4/7] COPY --from=builder /install /usr/local
 #13 CACHED
 
-#14 [api runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+#14 [api builder 4/4] RUN pip install --prefix=/install -r requirements.txt
 #14 CACHED
 
-#15 [api builder 4/4] RUN pip install --prefix=/install -r requirements.txt
+#15 [api runtime 6/7] COPY --chown=root:root alembic ./alembic
 #15 CACHED
 
-#16 [api runtime 5/7] COPY --chown=root:root app ./app
+#16 [api runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 #16 CACHED
 
-#17 [api runtime 6/7] COPY --chown=root:root alembic ./alembic
+#17 [api builder 3/4] COPY requirements.txt .
 #17 CACHED
 
-#18 [api runtime 4/7] COPY --from=builder /install /usr/local
+#18 [api runtime 3/7] WORKDIR /app
 #18 CACHED
 
-#19 [api builder 2/4] WORKDIR /build
+#19 [api runtime 5/7] COPY --chown=root:root app ./app
 #19 CACHED
 
-#20 [api builder 3/4] COPY requirements.txt .
+#20 [api builder 2/4] WORKDIR /build
 #20 CACHED
 
-#21 [migrate runtime 7/7] COPY --chown=root:root alembic.ini ./
+#21 [api runtime 7/7] COPY --chown=root:root alembic.ini ./
 #21 CACHED
 
-#22 [api] exporting to image
+#22 [migrate] exporting to image
 #22 exporting layers done
-#22 writing image sha256:9f7a75ac33c5f95ca19aca86763a20a3db77a081e7ab4df21a9b2eaf6f0f7e5a done
+#22 writing image sha256:b13338c900e2fa10d4fb3b2cc0460a971700280534245e90825a33bb494e93bb done
 #22 naming to docker.io/lovaspont/api:dev done
 #22 DONE 0.0s
 
-#23 [migrate] exporting to image
+#23 [api] exporting to image
 #23 exporting layers done
-#23 writing image sha256:9f0742398369c28a6e3e6f6dd8120b655982fdc9121d824495136d218adac6bd done
+#23 writing image sha256:66a8fd64205b3731ed42f0c69c8749a91a88210125e4cc1a1103df7df6e51eb6 done
 #23 naming to docker.io/lovaspont/api:dev done
 #23 DONE 0.0s
 
-#24 [api] resolving provenance for metadata file
+#24 [migrate] resolving provenance for metadata file
 #24 DONE 0.0s
 
-#25 [migrate] resolving provenance for metadata file
+#25 [api] resolving provenance for metadata file
 #25 DONE 0.0s
  Image lovaspont/api:dev Built 
  Image lovaspont/api:dev Built 
+ Container lovaspont-alertmanager-1 Running 
  Container lovaspont-grafana-1 Running 
  Container lovaspont-db-1 Running 
  Container lovaspont-prometheus-1 Running 
- Container lovaspont-alertmanager-1 Running 
  Container lovaspont-migrate-1 Recreate 
  Container lovaspont-migrate-1 Recreated 
  Container lovaspont-api-1 Recreate 
@@ -133,17 +133,17 @@ Version: 0.77.0
 Application:   syft
 
 == gitleaks (teljes Git-történet) ==
-[90m10:38PM[0m [32mINF[0m [1mUnknown SCM platform. Use --platform to include links in findings.[0m [36mhost=[0mlocalhost
-[90m10:38PM[0m [32mINF[0m [1m21 commits scanned.[0m
-[90m10:38PM[0m [32mINF[0m [1mscanned ~119181 bytes (119.18 KB) in 183ms[0m
-[90m10:38PM[0m [32mINF[0m [1mno leaks found[0m
+[90m10:44PM[0m [32mINF[0m [1mUnknown SCM platform. Use --platform to include links in findings.[0m [36mhost=[0mlocalhost
+[90m10:44PM[0m [32mINF[0m [1m28 commits scanned.[0m
+[90m10:44PM[0m [32mINF[0m [1mscanned ~1152410 bytes (1.15 MB) in 325ms[0m
+[90m10:44PM[0m [32mINF[0m [1mno leaks found[0m
 gitleaks: OK
 
 == trivy fs (vulnerability, misconfig, secret) ==
 trivy fs: OK
 
 == syft SBOM ==
-[0001]  WARN no explicit name and version provided for directory source, deriving artifact ID from the given path (which is not ideal)
+[0000]  WARN no explicit name and version provided for directory source, deriving artifact ID from the given path (which is not ideal)
 SBOM: evidence/sbom.spdx.json
 
 == image build + trivy image ==
@@ -163,39 +163,38 @@ SBOM: evidence/sbom.spdx.json
 #4 DONE 0.0s
 
 #5 [internal] load .dockerignore
-#5 transferring context:
 #5 transferring context: 173B done
 #5 DONE 0.0s
 
-#6 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 [runtime 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 #6 DONE 0.0s
 
 #7 [internal] load build context
 #7 transferring context: 2.17kB done
 #7 DONE 0.0s
 
-#8 [builder 3/4] COPY requirements.txt .
+#8 [runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 #8 CACHED
 
-#9 [builder 4/4] RUN pip install --prefix=/install -r requirements.txt
+#9 [builder 3/4] COPY requirements.txt .
 #9 CACHED
 
-#10 [builder 2/4] WORKDIR /build
+#10 [builder 4/4] RUN pip install --prefix=/install -r requirements.txt
 #10 CACHED
 
-#11 [runtime 6/7] COPY --chown=root:root alembic ./alembic
+#11 [runtime 4/7] COPY --from=builder /install /usr/local
 #11 CACHED
 
-#12 [runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+#12 [runtime 6/7] COPY --chown=root:root alembic ./alembic
 #12 CACHED
 
-#13 [runtime 3/7] WORKDIR /app
+#13 [builder 2/4] WORKDIR /build
 #13 CACHED
 
-#14 [runtime 4/7] COPY --from=builder /install /usr/local
+#14 [runtime 5/7] COPY --chown=root:root app ./app
 #14 CACHED
 
-#15 [runtime 5/7] COPY --chown=root:root app ./app
+#15 [runtime 3/7] WORKDIR /app
 #15 CACHED
 
 #16 [runtime 7/7] COPY --chown=root:root alembic.ini ./
@@ -203,12 +202,12 @@ SBOM: evidence/sbom.spdx.json
 
 #17 exporting to image
 #17 exporting layers done
-#17 writing image sha256:29807ef183ce2ff5b8a5d70b03189ce0741b9e3b5f64e1dad5eb6105f7676535 done
-#17 naming to docker.io/lovaspont/api:a1f73f9844b8 done
+#17 writing image sha256:3c2fc23da35d1d17d524766ee2eba6754c0f6e71d0e85dc2cb1cb7306bbeb7af done
+#17 naming to docker.io/lovaspont/api:815b979720c0 done
 #17 DONE 0.0s
-image: lovaspont/api:a1f73f9844b8
-image id: sha256:29807ef183ce2ff5b8a5d70b03189ce0741b9e3b5f64e1dad5eb6105f7676535
-built at: 2026-12-12T22:38:37+01:00
-trivy image: OK (lovaspont/api:a1f73f9844b8)
+image: lovaspont/api:815b979720c0
+image id: sha256:3c2fc23da35d1d17d524766ee2eba6754c0f6e71d0e85dc2cb1cb7306bbeb7af
+built at: 2026-12-12T22:44:18+01:00
+trivy image: OK (lovaspont/api:815b979720c0)
 
-security scan finished: 2026-12-12T22:38:39+01:00
+security scan finished: 2026-12-12T22:44:18+01:00

@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a26c35-fa80-782c-a083-1f81a05791f3",
-  "CreatedAt": "2026-12-12T22:43:26.592539884+01:00",
-  "ArtifactID": "sha256:5e89e69039b04e962b0dc4a4bd3919ee47f58a08c25bfd38a644ab5f18395cab",
+  "ReportID": "01a26c36-b73d-7255-818e-0a01a4948372",
+  "CreatedAt": "2026-12-12T22:44:14.909156721+01:00",
+  "ArtifactID": "sha256:ad8b46faebd2140751dbac2ae2e51a190ba7fbb3d3c1b9ae7027250653591361",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "git://localhost:9419/lovaspont.git",
     "Branch": "main",
-    "Commit": "d1a4081b8efdaa7e4d6908506482d0f2126edcf5",
-    "CommitMsg": "docs(evidence): record final deployed image tag and digest\n\nThe final application commit is 1afc2f2; staging/production run\nlovaspont/api:1afc2f2 (manifest digest sha256:cb16b516...).",
+    "Commit": "815b979720c098ef99e1b2bdcb5c1639947f927a",
+    "CommitMsg": "chore(evidence): final security scans, Argo state and image digest\n\n- gitleaks: 27 commits, no leaks\n- Trivy fs and image: no CRITICAL findings (gate would fail otherwise)\n- SBOM and final Argo sync/deployment evidence for image 1afc2f2",
     "Author": "Bancsics Eszter \u003ch253045@stud.u-szeged.hu\u003e",
     "Committer": "Bancsics Eszter \u003ch253045@stud.u-szeged.hu\u003e"
   },
