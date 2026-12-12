@@ -1,0 +1,91 @@
+=== szándékosan hibás release: sha-missing-1797110197 ===
+=== deploy staging / sha-missing-1797110197 ===
+namespace: lovaspont-staging
+app: lovaspont-staging
+build skipped (SKIP_BUILD=1), tag=sha-missing-1797110197
+updated deploy/overlays/staging/kustomization.yaml: name=lovaspont/api tag=sha-missing-1797110197 digest=None
+[main a285a34] deploy(staging): image lovaspont/api:sha-missing-1797110197
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To git://localhost:9419/lovaspont.git
+   17572d5..a285a34  HEAD -> main
+argo: sync=Synced health=Healthy revision=a8f385d2ca22 image=lovaspont/api:08991b62aba2
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+argo: sync=Synced health=Progressing revision=a285a34f865c image=lovaspont/api:sha-missing-1797110197
+!!! a release nem lett egészséges – automatikus visszagörgetés
+NAME                   READY   STATUS                  RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+api-77c98c488d-tdlnz   1/1     Running                 0          2m43s   10.244.0.38   devops-c4-control-plane   <none>           <none>
+api-77c98c488d-wxqmj   1/1     Running                 0          2m35s   10.244.0.39   devops-c4-control-plane   <none>           <none>
+api-7b68cbdc7b-m2fwp   0/1     Init:ImagePullBackOff   0          91s     10.244.0.43   devops-c4-control-plane   <none>           <none>
+postgres-0             1/1     Running                 0          5m47s   10.244.0.31   devops-c4-control-plane   <none>           <none>
+      memory:  256Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:http/live delay=0s timeout=2s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:http/health delay=0s timeout=2s period=5s #success=1 #failure=3
+    Startup:    http-get http://:http/live delay=0s timeout=1s period=2s #success=1 #failure=30
+    Environment Variables from:
+      lovaspont-config  ConfigMap  Optional: false
+      lovaspont-db      Secret     Optional: false
+    Environment:        <none>
+    Mounts:
+      /tmp from tmp (rw)
+  Volumes:
+   tmp:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        
+    SizeLimit:     <unset>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    ReplicaSetUpdated
+OldReplicaSets:  api-c4768c766 (0/0 replicas created), api-5ffdf79884 (0/0 replicas created), api-5cfbdf78cd (0/0 replicas created), api-77c98c488d (2/2 replicas created)
+NewReplicaSet:   api-7b68cbdc7b (1/1 replicas created)
+Events:
+  Type    Reason             Age                  From                   Message
+  ----    ------             ----                 ----                   -------
+  Normal  ScalingReplicaSet  5m47s                deployment-controller  Scaled up replica set api-c4768c766 from 0 to 2
+  Normal  ScalingReplicaSet  5m4s                 deployment-controller  Scaled up replica set api-5ffdf79884 from 0 to 1
+  Normal  ScalingReplicaSet  4m43s                deployment-controller  Scaled down replica set api-c4768c766 from 2 to 1
+  Normal  ScalingReplicaSet  4m43s                deployment-controller  Scaled up replica set api-5ffdf79884 from 1 to 2
+  Normal  ScalingReplicaSet  4m32s                deployment-controller  Scaled down replica set api-c4768c766 from 1 to 0
+  Normal  ScalingReplicaSet  3m20s                deployment-controller  Scaled up replica set api-5cfbdf78cd from 0 to 1
+  Normal  ScalingReplicaSet  3m20s                deployment-controller  Scaled down replica set api-5cfbdf78cd from 1 to 0
+  Normal  ScalingReplicaSet  2m43s                deployment-controller  Scaled up replica set api-77c98c488d from 0 to 1
+  Normal  ScalingReplicaSet  2m35s                deployment-controller  Scaled down replica set api-5ffdf79884 from 2 to 1
+  Normal  ScalingReplicaSet  91s (x3 over 2m35s)  deployment-controller  (combined from similar events): Scaled up replica set api-7b68cbdc7b from 0 to 1
+=== rollback staging ===
+visszavont commit: a285a34 deploy(staging): image lovaspont/api:sha-missing-1797110197
+[main f20d111] Revert "deploy(staging): image lovaspont/api:sha-missing-1797110197"
+ Date: Sat Dec 12 22:18:09 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To git://localhost:9419/lovaspont.git
+   a285a34..f20d111  HEAD -> main
+új HEAD: f20d111 Revert "deploy(staging): image lovaspont/api:sha-missing-1797110197"
+argo: sync=Synced health=Progressing
+argo: sync=Synced health=Healthy
+deployment "api" successfully rolled out
+smoke: http://127.0.0.1:18081
+{"status":"ok","database":"ok","version":"0.1.0"}
+GET /horses: ok
+GET /bookings: ok
+GET /metrics: ok
+smoke passed at 2026-12-12T22:18:21+01:00
+=== rollback sikeres: f20d111 Revert "deploy(staging): image lovaspont/api:sha-missing-1797110197" ===
+deploy exit code: 1
+=== hibás release észlelve, rollback lefutott ===
+NAME                   READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+api-77c98c488d-tdlnz   1/1     Running   0          2m55s   10.244.0.38   devops-c4-control-plane   <none>           <none>
+api-77c98c488d-wxqmj   1/1     Running   0          2m47s   10.244.0.39   devops-c4-control-plane   <none>           <none>
+postgres-0             1/1     Running   0          5m59s   10.244.0.31   devops-c4-control-plane   <none>           <none>
+NAME                SYNC STATUS   HEALTH STATUS
+lovaspont-staging   Synced        Healthy

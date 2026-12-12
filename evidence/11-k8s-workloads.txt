@@ -1,0 +1,24 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                  SELECTOR
+deployment.apps/api   2/2     2            2           20m   api          lovaspont/api:6b618b8   app.kubernetes.io/component=api,app.kubernetes.io/name=lovaspont
+
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pod/api-777cbb79c8-n4zvf   1/1     Running   0          64s   10.244.0.45   devops-c4-control-plane   <none>           <none>
+pod/api-777cbb79c8-q9r9s   1/1     Running   0          75s   10.244.0.44   devops-c4-control-plane   <none>           <none>
+pod/postgres-0             1/1     Running   0          20m   10.244.0.31   devops-c4-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api        ClusterIP   10.96.51.164   <none>        80/TCP     20m   app.kubernetes.io/component=api,app.kubernetes.io/name=lovaspont
+service/postgres   ClusterIP   None           <none>        5432/TCP   20m   app.kubernetes.io/component=postgres,app.kubernetes.io/name=lovaspont
+
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                  SELECTOR
+deployment.apps/api   3/3     3            3           20m   api          lovaspont/api:6b618b8   app.kubernetes.io/component=api,app.kubernetes.io/name=lovaspont
+
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pod/api-777cbb79c8-4w8qt   1/1     Running   0          38s   10.244.0.46   devops-c4-control-plane   <none>           <none>
+pod/api-777cbb79c8-pg4rm   1/1     Running   0          21s   10.244.0.48   devops-c4-control-plane   <none>           <none>
+pod/api-777cbb79c8-q2cgq   1/1     Running   0          30s   10.244.0.47   devops-c4-control-plane   <none>           <none>
+pod/postgres-0             1/1     Running   0          20m   10.244.0.30   devops-c4-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api        ClusterIP   10.96.168.218   <none>        80/TCP     20m   app.kubernetes.io/component=api,app.kubernetes.io/name=lovaspont
+service/postgres   ClusterIP   None            <none>        5432/TCP   20m   app.kubernetes.io/component=postgres,app.kubernetes.io/name=lovaspont

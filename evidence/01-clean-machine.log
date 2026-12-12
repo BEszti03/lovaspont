@@ -1,0 +1,47 @@
+# Clean-machine reproduction
+date: 2026-12-12T22:29:00+01:00
+host: Linux 7.3.4-1-cachyos
+docker: Docker version 29.9.3, build 5457199aa5
+compose: 5.7.1
+
+$ git clone git://localhost:9419/lovaspont.git clean-lovaspont
+HEAD: 6b618b83a70451439464a22340a3a3f1af7a8604
+
+$ COMPOSE_PROJECT_NAME=lovaspont-clean API_PORT=18000 ... docker compose up -d --build
+ Container lovaspont-clean-grafana-1 Creating 
+ Container lovaspont-clean-grafana-1 Created 
+ Container lovaspont-clean-alertmanager-1 Starting 
+ Container lovaspont-clean-db-1 Starting 
+ Container lovaspont-clean-alertmanager-1 Started 
+ Container lovaspont-clean-db-1 Started 
+ Container lovaspont-clean-db-1 Waiting 
+ Container lovaspont-clean-db-1 Healthy 
+ Container lovaspont-clean-migrate-1 Starting 
+ Container lovaspont-clean-migrate-1 Started 
+ Container lovaspont-clean-migrate-1 Waiting 
+ Container lovaspont-clean-migrate-1 Exited 
+ Container lovaspont-clean-api-1 Starting 
+ Container lovaspont-clean-api-1 Started 
+ Container lovaspont-clean-api-1 Waiting 
+ Container lovaspont-clean-api-1 Healthy 
+ Container lovaspont-clean-prometheus-1 Starting 
+ Container lovaspont-clean-prometheus-1 Started 
+ Container lovaspont-clean-grafana-1 Starting 
+ Container lovaspont-clean-grafana-1 Started 
+
+$ scripts/wait-for-health.sh http://localhost:18000/health
+healthy after 1 attempt(s)
+
+$ curl http://localhost:18000/health
+{"status":"ok","database":"ok","version":"0.1.0"}
+
+$ BASE_URL=http://localhost:18000 pytest tests/e2e -m e2e -q
+1 passed
+
+$ docker compose ps
+NAME                             IMAGE                                                                                               COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+lovaspont-clean-alertmanager-1   prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba   "/bin/alertmanager -…"   alertmanager   21 seconds ago   Up 20 seconds             0.0.0.0:19093->9093/tcp, [::]:19093->9093/tcp
+lovaspont-clean-api-1            lovaspont/api:dev                                                                                   "uvicorn app.main:ap…"   api            21 seconds ago   Up 11 seconds (healthy)   0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+lovaspont-clean-db-1             postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6          "docker-entrypoint.s…"   db             21 seconds ago   Up 20 seconds (healthy)   0.0.0.0:15432->5432/tcp, [::]:15432->5432/tcp
+lovaspont-clean-grafana-1        grafana/grafana:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f      "/run.sh"                grafana        21 seconds ago   Up 6 seconds              0.0.0.0:13000->3000/tcp, [::]:13000->3000/tcp
+lovaspont-clean-prometheus-1     prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996      "/bin/prometheus --c…"   prometheus     21 seconds ago   Up 6 seconds              0.0.0.0:19090->9090/tcp, [::]:19090->9090/tcp

@@ -1,0 +1,21 @@
+[0m[1mkubernetes_namespace_v1.staging: Creating...[0m[0m
+[0m[1mkubernetes_namespace_v1.prod: Creating...[0m[0m
+[0m[1mkubernetes_namespace_v1.staging: Creation complete after 0s [id=lovaspont-staging][0m
+[0m[1mkubernetes_namespace_v1.prod: Creation complete after 0s [id=lovaspont-prod][0m
+[0m[1mkubernetes_manifest.argocd_project: Creating...[0m[0m
+[0m[1mkubernetes_manifest.argocd_project: Creation complete after 0s[0m
+[0m[1mkubernetes_manifest.argocd_application_staging: Creating...[0m[0m
+[0m[1mkubernetes_manifest.argocd_application_prod: Creating...[0m[0m
+[0m[1mkubernetes_manifest.argocd_application_staging: Creation complete after 0s[0m
+[0m[1mkubernetes_manifest.argocd_application_prod: Creation complete after 0s[0m
+[0m[1m[32m
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0margocd_applications = [
+  "lovaspont-staging",
+  "lovaspont-prod",
+]
+prod_namespace = "lovaspont-prod"
+staging_namespace = "lovaspont-staging"

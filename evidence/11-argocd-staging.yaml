@@ -1,0 +1,296 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  creationTimestamp: "2026-12-12T21:12:21Z"
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+  generation: 100
+  name: lovaspont-staging
+  namespace: argocd
+  resourceVersion: "91606"
+  uid: e85982b3-13fb-4e05-bd2e-fad309d8565b
+spec:
+  destination:
+    namespace: lovaspont-staging
+    server: https://kubernetes.default.svc
+  project: lovaspont
+  source:
+    path: deploy/overlays/staging
+    repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    retry:
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m
+      limit: 3
+    syncOptions:
+    - CreateNamespace=true
+    - PrunePropagationPolicy=foreground
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-12-12T21:35:44Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-12-12T21:13:04Z"
+    deployedAt: "2026-12-12T21:13:05Z"
+    id: 1
+    initiatedBy:
+      automated: true
+    revision: 3c6d9aec537c6d67e478245f8bab88a9fecef256
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:13:57Z"
+    deployedAt: "2026-12-12T21:13:57Z"
+    id: 2
+    initiatedBy:
+      automated: true
+    revision: f89faa22b64c1c60206859ef1d243f58bf45e637
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:14:48Z"
+    deployedAt: "2026-12-12T21:14:49Z"
+    id: 3
+    initiatedBy:
+      automated: true
+    revision: 9853d4b9f11545fe004e3a233600c88b2fd0058f
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:14:49Z"
+    deployedAt: "2026-12-12T21:14:49Z"
+    id: 4
+    initiatedBy:
+      automated: true
+    revision: 430c04741b447b04f38f3d62fdc217e36605cafd
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:15:25Z"
+    deployedAt: "2026-12-12T21:15:26Z"
+    id: 5
+    initiatedBy:
+      automated: true
+    revision: a8f385d2ca221cf62abe3f2395280fa0172d3ee6
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:16:38Z"
+    deployedAt: "2026-12-12T21:16:38Z"
+    id: 6
+    initiatedBy:
+      automated: true
+    revision: a285a34f865cf1aaa591fc11fcd018adbb62b548
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:18:10Z"
+    deployedAt: "2026-12-12T21:18:10Z"
+    id: 7
+    initiatedBy:
+      automated: true
+    revision: f20d11102a3c440170fb769ec75abb782ec23486
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:31:36Z"
+    deployedAt: "2026-12-12T21:31:36Z"
+    id: 8
+    initiatedBy:
+      automated: true
+    revision: b9f25ca911303cef3b0a92fbb2ba772c89b6685f
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:32:59Z"
+    deployedAt: "2026-12-12T21:32:59Z"
+    id: 9
+    initiatedBy:
+      automated: true
+    revision: 8e433a476de26ed6c0517a744c78178a72cfb4f8
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  - deployStartedAt: "2026-12-12T21:35:43Z"
+    deployedAt: "2026-12-12T21:35:43Z"
+    id: 10
+    initiatedBy:
+      automated: true
+    revision: a1f73f9844b85311455669a5caa901dfa08851e6
+    source:
+      path: deploy/overlays/staging
+      repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+      targetRevision: main
+  operationState:
+    finishedAt: "2026-12-12T21:35:43Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 3
+      sync:
+        prune: true
+        revision: a1f73f9844b85311455669a5caa901dfa08851e6
+        source:
+          path: deploy/overlays/staging
+          repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+          targetRevision: main
+        syncOptions:
+        - CreateNamespace=true
+        - PrunePropagationPolicy=foreground
+    phase: Succeeded
+    startedAt: "2026-12-12T21:35:43Z"
+    syncResult:
+      resources:
+      - group: policy
+        hookPhase: Running
+        kind: PodDisruptionBudget
+        message: poddisruptionbudget.policy/api configured
+        name: api
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Secret
+        message: secret/lovaspont-db configured
+        name: lovaspont-db
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/lovaspont-config unchanged
+        name: lovaspont-config
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/api unchanged
+        name: api
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/postgres unchanged
+        name: postgres
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - lovaspont/api:6b618b8
+        kind: Deployment
+        message: deployment.apps/api configured
+        name: api
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+        kind: StatefulSet
+        message: statefulset.apps/postgres configured
+        name: postgres
+        namespace: lovaspont-staging
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: a1f73f9844b85311455669a5caa901dfa08851e6
+      source:
+        path: deploy/overlays/staging
+        repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+        targetRevision: main
+  reconciledAt: "2026-12-12T21:35:43Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: lovaspont-config
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - kind: Secret
+    name: lovaspont-db
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - kind: Service
+    name: api
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - kind: Service
+    name: postgres
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: api
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - group: apps
+    kind: StatefulSet
+    name: postgres
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  - group: policy
+    kind: PodDisruptionBudget
+    name: api
+    namespace: lovaspont-staging
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Kustomize
+  summary:
+    images:
+    - lovaspont/api:6b618b8
+    - postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+  sync:
+    comparedTo:
+      destination:
+        namespace: lovaspont-staging
+        server: https://kubernetes.default.svc
+      source:
+        path: deploy/overlays/staging
+        repoURL: git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git
+        targetRevision: main
+    revision: a1f73f9844b85311455669a5caa901dfa08851e6
+    status: Synced

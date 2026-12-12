@@ -1,0 +1,91 @@
+=== deploy staging / 6b618b8 ===
+namespace: lovaspont-staging
+app: lovaspont-staging
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.40kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 173B done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 32.73kB done
+#7 DONE 0.0s
+
+#8 [builder 2/4] WORKDIR /build
+#8 CACHED
+
+#9 [builder 3/4] COPY requirements.txt .
+#9 CACHED
+
+#10 [runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+#10 CACHED
+
+#11 [runtime 3/7] WORKDIR /app
+#11 CACHED
+
+#12 [builder 4/4] RUN pip install --prefix=/install -r requirements.txt
+#12 CACHED
+
+#13 [runtime 4/7] COPY --from=builder /install /usr/local
+#13 CACHED
+
+#14 [runtime 5/7] COPY --chown=root:root app ./app
+#14 DONE 0.1s
+
+#15 [runtime 6/7] COPY --chown=root:root alembic ./alembic
+#15 DONE 0.1s
+
+#16 [runtime 7/7] COPY --chown=root:root alembic.ini ./
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.3s done
+#17 writing image sha256:e4d18a2096279a6f9a8350b7585ac087292b797dafc4dc0eb309cc70fa52893e done
+#17 naming to docker.io/lovaspont/api:6b618b8 done
+#17 DONE 0.4s
+image: lovaspont/api:6b618b8
+image id: sha256:e4d18a2096279a6f9a8350b7585ac087292b797dafc4dc0eb309cc70fa52893e
+Image: "lovaspont/api:6b618b8" with ID "sha256:e4d18a2096279a6f9a8350b7585ac087292b797dafc4dc0eb309cc70fa52893e" not yet present on node "devops-c4-control-plane", loading...
+ERROR: failed to detect containerd snapshotter
+kind load failed; fallback: ctr import into devops-c4-control-plane
+docker.io/lovaspont/api:6b618b8         	saved	
+application/vnd.oci.image.manifest.v1+json sha256:4981f70d259d9b253364100e5a17441ae1dafcc18d545c6e5583f0e1519e9a5d
+Importing	elapsed: 5.0 s	total:   0.0 B	(0.0 B/s)	
+loaded into kind cluster: devops-c4
+built at: 2026-12-12T22:31:35+01:00
+updated deploy/overlays/staging/kustomization.yaml: name=lovaspont/api tag=6b618b8 digest=None
+[main b9f25ca] deploy(staging): image lovaspont/api:6b618b8
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To git://localhost:9419/lovaspont.git
+   6b618b8..b9f25ca  HEAD -> main
+argo: sync=Synced health=Healthy revision=6b618b83a704 image=lovaspont/api:08991b62aba2
+argo: sync=Synced health=Progressing revision=b9f25ca91130 image=lovaspont/api:6b618b8
+argo: sync=Synced health=Progressing revision=b9f25ca91130 image=lovaspont/api:6b618b8
+argo: sync=Synced health=Healthy revision=b9f25ca91130 image=lovaspont/api:6b618b8
+deployment "api" successfully rolled out
+running image: lovaspont/api:6b618b8
+rollout ok; smoke teszt port-forwarddal
+smoke: http://127.0.0.1:18080
+{"status":"ok","database":"ok","version":"0.1.0"}
+GET /horses: ok
+GET /bookings: ok
+GET /metrics: ok
+smoke passed at 2026-12-12T22:32:07+01:00
+=== deploy staging sikeres: 6b618b8 (2026-12-12T22:32:07+01:00) ===

@@ -1,0 +1,24 @@
+erDiagram
+    HORSES ||--o{ BOOKINGS : "kap"
+    INSTRUCTORS ||--o{ BOOKINGS : "tart"
+    HORSES {
+        int id PK
+        string name UK
+        bool active
+        timestamptz created_at
+    }
+    INSTRUCTORS {
+        int id PK
+        string name UK
+        bool active
+        timestamptz created_at
+    }
+    BOOKINGS {
+        int id PK
+        int horse_id FK
+        int instructor_id FK
+        string rider_name
+        timestamptz start_time
+        timestamptz end_time
+        timestamptz created_at
+    }

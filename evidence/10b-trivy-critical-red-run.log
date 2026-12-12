@@ -1,0 +1,57 @@
+Trivy image gate red-run: intentionally vulnerable base image (python:3.8-slim)
+command: trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed python:3.8-slim
+
+
+Report Summary
+
+┌────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                   Target                                   │    Type    │ Vulnerabilities │ Secrets │
+├────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ python:3.8-slim (debian 12.7)                                              │   debian   │        7        │    -    │
+├────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.8/site-packages/pip-23.0.1.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.8/site-packages/setuptools-57.5.0.dist-info/METADATA │ python-pkg │        0        │    -    │
+├────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.8/site-packages/wheel-0.44.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+└────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+python:3.8-slim (debian 12.7)
+=============================
+Total: 7 (CRITICAL: 7)
+
+┌─────────────┬────────────────┬──────────┬────────┬───────────────────┬──────────────────┬────────────────────────────────────────────────────────────┐
+│   Library   │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version   │                           Title                            │
+├─────────────┼────────────────┼──────────┼────────┼───────────────────┼──────────────────┼────────────────────────────────────────────────────────────┤
+│ libgnutls30 │ CVE-2026-33845 │ CRITICAL │ fixed  │ 3.7.9-2+deb12u3   │ 3.7.9-2+deb12u7  │ gnutls: GnuTLS: Denial of Service via DTLS zero-length     │
+│             │                │          │        │                   │                  │ fragment                                                   │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-33845                 │
+│             ├────────────────┤          │        │                   │                  ├────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-42010 │          │        │                   │                  │ gnutls: gnutls: Authentication Bypass via NUL Character in │
+│             │                │          │        │                   │                  │ Username                                                   │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-42010                 │
+├─────────────┼────────────────┤          │        ├───────────────────┼──────────────────┼────────────────────────────────────────────────────────────┤
+│ libssl3     │ CVE-2026-31789 │          │        │ 3.0.14-1~deb12u2  │ 3.0.19-1~deb12u2 │ openssl: OpenSSL: Heap buffer overflow on 32-bit systems   │
+│             │                │          │        │                   │                  │ from large X.509 certificate...                            │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-31789                 │
+├─────────────┤                │          │        │                   │                  │                                                            │
+│ openssl     │                │          │        │                   │                  │                                                            │
+│             │                │          │        │                   │                  │                                                            │
+│             │                │          │        │                   │                  │                                                            │
+├─────────────┼────────────────┤          │        ├───────────────────┼──────────────────┼────────────────────────────────────────────────────────────┤
+│ perl-base   │ CVE-2026-13221 │          │        │ 5.36.0-7+deb12u1  │ 5.36.0-7+deb12u4 │ perl: Perl: Incorrect regular expression processing via    │
+│             │                │          │        │                   │                  │ large regular expressions                                  │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-13221                 │
+│             ├────────────────┤          │        │                   │                  ├────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-42496 │          │        │                   │                  │ perl-archive-tar: perl-archive-tar: Path traversal via     │
+│             │                │          │        │                   │                  │ crafted symlinks allows arbitrary file access              │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-42496                 │
+│             ├────────────────┤          │        │                   │                  ├────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-8376  │          │        │                   │                  │ perl: Perl: Heap buffer overflow when compiling regular    │
+│             │                │          │        │                   │                  │ expressions on 32-bit builds...                            │
+│             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-8376                  │
+└─────────────┴────────────────┴──────────┴────────┴───────────────────┴──────────────────┴────────────────────────────────────────────────────────────┘

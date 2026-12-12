@@ -1,0 +1,51 @@
+flowchart TB
+    subgraph GitOps["Git – kívánt állapot"]
+        Overlay["deploy/overlays/<br/>staging | production"]
+        Apps["deploy/argocd/<br/>AppProject + Applications"]
+        TF["infra/terraform/<br/>namespace + Argo app"]
+    end
+
+    subgraph Cluster["kind klaszter"]
+        Argo["Argo CD<br/>automated sync, self-heal"]
+        subgraph Staging["namespace: lovaspont-staging"]
+            SApi["Deployment api<br/>2 replica"]
+            SPg[("StatefulSet postgres<br/>PVC")]
+            SApi --> SPg
+        end
+        subgraph Prod["namespace: lovaspont-prod"]
+            PApi["Deployment api<br/>3 replica"]
+            PPg[("StatefulSet postgres<br/>PVC")]
+            PApi --> PPg
+        end
+        Argo -->|"sync"| Staging
+        Argo -->|"sync"| Prod
+    end
+
+    subgraph Obs["observability"]
+        Prom["Prometheus<br/>rules + alerts"]
+        AM["Alertmanager"]
+        Graf["Grafana<br/>provisioned dashboard"]
+        Prom --> AM
+        Graf --> Prom
+    end
+
+    subgraph Local["helyi fejlesztés (compose.yaml)"]
+        ComposeApi["api + migrate"]
+        ComposeDb[("db")]
+        ComposeProm["prometheus"]
+        ComposeGraf["grafana"]
+        ComposeApi --> ComposeDb
+        ComposeProm --> ComposeApi
+        ComposeGraf --> ComposeProm
+    end
+
+    Overlay --> Apps
+    Apps --> Argo
+    TF --> Argo
+    SApi -->|"/metrics"| Prom
+    PApi -->|"/metrics"| Prom
+    ComposeApi -->|"/metrics"| ComposeProm
+
+    CI["CI: lint, unit, integration, E2E, scan"] --> Image["GHCR image<br/>tag + sha256 digest"]
+    Image -->|"digest pin"| Overlay
+    Image -->|"kind load (local lab)"| Cluster

@@ -1,0 +1,6 @@
+backup start: 2026-12-12T22:27:08+01:00
+source counts: horses=3 instructors=3 bookings=120
+dump: backups/lovaspont-20261212-212708.dump
+size: 11783 bytes
+sha256: bd55390246c821c7490660b86429b6c1f502cc66790b2d963eec308821aafd73
+backup end: 2026-12-12T22:27:08+01:00

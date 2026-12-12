@@ -1,0 +1,10 @@
+restore start: 2026-12-12T22:27:12+01:00
+source counts: horses=3 instructors=3 bookings=120
+NOTICE:  database "lovaspont_restore" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+restored counts: horses=3 instructors=3 bookings=120
+bookings checksum: source=f1bafe0c8f0377521e467451c88dbba9 restored=f1bafe0c8f0377521e467451c88dbba9
+restore verified into database: lovaspont_restore
+elapsed: 1s
+restore end: 2026-12-12T22:27:13+01:00

@@ -1,0 +1,36 @@
+flowchart LR
+    Rider["Lovas<br/>(felhasználó)"]
+    Operator["Üzemeltető<br/>(deploy / on-call)"]
+    Teacher["Oktató<br/>(referenciaadat)"]
+
+    subgraph Boundary["LovasPont rendszerhatár"]
+        API["FastAPI alkalmazás<br/>/horses /bookings /health /metrics"]
+        DB[("PostgreSQL 16<br/>tartós adattárolás")]
+        API -->|SQL, tranzakció, sorzárolás| DB
+    end
+
+    Prom["Prometheus + Alertmanager<br/>(megfigyelhetőség)"]
+    Graf["Grafana<br/>(dashboard)"]
+    Git["Git repository<br/>(kívánt állapot)"]
+    Argo["Argo CD<br/>(GitOps vezérlő)"]
+    Registry["Konténer registry<br/>(verziózott image + digest)"]
+    CI["CI/CD<br/>(tesztek, scanek, release)"]
+
+    Rider -->|"HTTP JSON"| API
+    Teacher -.->|"személyes jelenlét, nincs login"| Boundary
+    Operator -->|"deploy, rollback, restore"| Argo
+    Operator -->|"mentés / visszaállítás"| DB
+    API -->|"/metrics scrape"| Prom
+    Prom --> Graf
+    Git --> Argo
+    Argo -->|"szinkronizál"| API
+    Argo -->|"szinkronizál"| DB
+    CI -->|"image push"| Registry
+    Registry -->|"pull"| API
+    CI -->|"deploy commit"| Git
+
+    Email["E-mail / fizetés / valódi auth<br/>SZÁNDÉKOSAN KÍVÜL"]
+    Email -.->|"nincs integráció"| Boundary
+
+    classDef external fill:#eee,stroke:#999,stroke-dasharray: 4 3;
+    class Rider,Operator,Teacher,Prom,Graf,Git,Argo,Registry,CI,Email external;

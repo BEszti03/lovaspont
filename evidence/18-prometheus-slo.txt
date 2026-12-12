@@ -1,0 +1,8 @@
+-- sum(rate(http_requests_total{handler="/bookings"}[5m]))
+[{"metric":{},"value":[1797111463.015,"0.8482758620689657"]}]
+-- lovaspont:booking_error:ratio5m
+[{"metric":{"__name__":"lovaspont:booking_error:ratio5m"},"value":[1797111463.023,"0.16260162601626016"]}]
+-- lovaspont:booking_error_budget:burn_rate5m
+[{"metric":{"__name__":"lovaspont:booking_error_budget:burn_rate5m"},"value":[1797111463.029,"32.52032520325203"]}]
+-- sum(increase(http_requests_total{handler="/bookings",status=~"5.."}[5m]))
+[{"metric":{},"value":[1797111463.036,"41.37931034482759"]}]

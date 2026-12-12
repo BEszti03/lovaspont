@@ -1,0 +1,15 @@
+.F......                                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_gap_rule_exact_boundary_is_allowed ____________________
+
+    def test_gap_rule_exact_boundary_is_allowed() -> None:
+        existing = interval(1, "10:00", "11:00")
+        candidate = interval(1, "11:30", "12:30")
+>       assert not gap_conflict(candidate, existing, 30)
+E       assert not True
+E        +  where True = gap_conflict(Interval(start=datetime.datetime(2027, 5, 1, 11, 30, tzinfo=datetime.timezone.utc), end=datetime.datetime(2027, 5, 1, 12, 30, tzinfo=datetime.timezone.utc)), Interval(start=datetime.datetime(2027, 5, 1, 10, 0, tzinfo=datetime.timezone.utc), end=datetime.datetime(2027, 5, 1, 11, 0, tzinfo=datetime.timezone.utc)), 30)
+
+tests/unit/test_rules.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_rules.py::test_gap_rule_exact_boundary_is_allowed - as...
+1 failed, 7 passed in 0.03s

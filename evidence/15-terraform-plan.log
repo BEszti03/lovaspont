@@ -1,0 +1,817 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # kubernetes_manifest.argocd_application_prod[0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_manifest" "argocd_application_prod" {
+      [32m+[0m[0m manifest = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "Application"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m finalizers = [
+                  [32m+[0m[0m "resources-finalizer.argocd.argoproj.io",
+                ]
+              [32m+[0m[0m name       = "lovaspont-prod"
+              [32m+[0m[0m namespace  = "argocd"
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m destination = {
+                  [32m+[0m[0m namespace = "lovaspont-prod"
+                  [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                }
+              [32m+[0m[0m project     = "lovaspont"
+              [32m+[0m[0m source      = {
+                  [32m+[0m[0m path           = "deploy/overlays/production"
+                  [32m+[0m[0m repoURL        = "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git"
+                  [32m+[0m[0m targetRevision = "main"
+                }
+              [32m+[0m[0m syncPolicy  = {
+                  [32m+[0m[0m automated   = {
+                      [32m+[0m[0m enabled  = true
+                      [32m+[0m[0m prune    = true
+                      [32m+[0m[0m selfHeal = true
+                    }
+                  [32m+[0m[0m retry       = {
+                      [32m+[0m[0m backoff = {
+                          [32m+[0m[0m duration    = "5s"
+                          [32m+[0m[0m factor      = 2
+                          [32m+[0m[0m maxDuration = "1m"
+                        }
+                      [32m+[0m[0m limit   = 3
+                    }
+                  [32m+[0m[0m syncOptions = [
+                      [32m+[0m[0m "CreateNamespace=true",
+                      [32m+[0m[0m "PrunePropagationPolicy=foreground",
+                    ]
+                }
+            }
+        }
+      [32m+[0m[0m object   = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "Application"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m annotations                = (known after apply)
+              [32m+[0m[0m creationTimestamp          = (known after apply)
+              [32m+[0m[0m deletionGracePeriodSeconds = (known after apply)
+              [32m+[0m[0m deletionTimestamp          = (known after apply)
+              [32m+[0m[0m finalizers                 = [
+                  [32m+[0m[0m "resources-finalizer.argocd.argoproj.io",
+                ]
+              [32m+[0m[0m generateName               = (known after apply)
+              [32m+[0m[0m generation                 = (known after apply)
+              [32m+[0m[0m labels                     = (known after apply)
+              [32m+[0m[0m managedFields              = (known after apply)
+              [32m+[0m[0m name                       = "lovaspont-prod"
+              [32m+[0m[0m namespace                  = "argocd"
+              [32m+[0m[0m ownerReferences            = (known after apply)
+              [32m+[0m[0m resourceVersion            = (known after apply)
+              [32m+[0m[0m selfLink                   = (known after apply)
+              [32m+[0m[0m uid                        = (known after apply)
+            }
+          [32m+[0m[0m operation  = {
+              [32m+[0m[0m info        = (known after apply)
+              [32m+[0m[0m initiatedBy = {
+                  [32m+[0m[0m automated = (known after apply)
+                  [32m+[0m[0m username  = (known after apply)
+                }
+              [32m+[0m[0m retry       = {
+                  [32m+[0m[0m backoff = {
+                      [32m+[0m[0m duration    = (known after apply)
+                      [32m+[0m[0m factor      = (known after apply)
+                      [32m+[0m[0m maxDuration = (known after apply)
+                    }
+                  [32m+[0m[0m limit   = (known after apply)
+                  [32m+[0m[0m refresh = (known after apply)
+                }
+              [32m+[0m[0m sync        = {
+                  [32m+[0m[0m autoHealAttemptsCount = (known after apply)
+                  [32m+[0m[0m dryRun                = (known after apply)
+                  [32m+[0m[0m manifests             = (known after apply)
+                  [32m+[0m[0m prune                 = (known after apply)
+                  [32m+[0m[0m resources             = (known after apply)
+                  [32m+[0m[0m revision              = (known after apply)
+                  [32m+[0m[0m revisions             = (known after apply)
+                  [32m+[0m[0m source                = {
+                      [32m+[0m[0m chart          = (known after apply)
+                      [32m+[0m[0m directory      = {
+                          [32m+[0m[0m exclude = (known after apply)
+                          [32m+[0m[0m include = (known after apply)
+                          [32m+[0m[0m jsonnet = {
+                              [32m+[0m[0m extVars = (known after apply)
+                              [32m+[0m[0m libs    = (known after apply)
+                              [32m+[0m[0m tlas    = (known after apply)
+                            }
+                          [32m+[0m[0m recurse = (known after apply)
+                        }
+                      [32m+[0m[0m helm           = {
+                          [32m+[0m[0m apiVersions             = (known after apply)
+                          [32m+[0m[0m fileParameters          = (known after apply)
+                          [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                          [32m+[0m[0m kubeVersion             = (known after apply)
+                          [32m+[0m[0m namespace               = (known after apply)
+                          [32m+[0m[0m parameters              = (known after apply)
+                          [32m+[0m[0m passCredentials         = (known after apply)
+                          [32m+[0m[0m releaseName             = (known after apply)
+                          [32m+[0m[0m skipCrds                = (known after apply)
+                          [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                          [32m+[0m[0m skipTests               = (known after apply)
+                          [32m+[0m[0m valueFiles              = (known after apply)
+                          [32m+[0m[0m values                  = (known after apply)
+                          [32m+[0m[0m valuesObject            = (known after apply)
+                          [32m+[0m[0m version                 = (known after apply)
+                        }
+                      [32m+[0m[0m kustomize      = {
+                          [32m+[0m[0m apiVersions               = (known after apply)
+                          [32m+[0m[0m commonAnnotations         = (known after apply)
+                          [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                          [32m+[0m[0m commonLabels              = (known after apply)
+                          [32m+[0m[0m components                = (known after apply)
+                          [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                          [32m+[0m[0m forceCommonLabels         = (known after apply)
+                          [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                          [32m+[0m[0m images                    = (known after apply)
+                          [32m+[0m[0m kubeVersion               = (known after apply)
+                          [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                          [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                          [32m+[0m[0m namePrefix                = (known after apply)
+                          [32m+[0m[0m nameSuffix                = (known after apply)
+                          [32m+[0m[0m namespace                 = (known after apply)
+                          [32m+[0m[0m patches                   = (known after apply)
+                          [32m+[0m[0m replicas                  = (known after apply)
+                          [32m+[0m[0m version                   = (known after apply)
+                        }
+                      [32m+[0m[0m name           = (known after apply)
+                      [32m+[0m[0m path           = (known after apply)
+                      [32m+[0m[0m plugin         = {
+                          [32m+[0m[0m env        = (known after apply)
+                          [32m+[0m[0m name       = (known after apply)
+                          [32m+[0m[0m parameters = (known after apply)
+                        }
+                      [32m+[0m[0m ref            = (known after apply)
+                      [32m+[0m[0m repoURL        = (known after apply)
+                      [32m+[0m[0m tagPrefix      = (known after apply)
+                      [32m+[0m[0m targetRevision = (known after apply)
+                    }
+                  [32m+[0m[0m sources               = (known after apply)
+                  [32m+[0m[0m syncOptions           = (known after apply)
+                  [32m+[0m[0m syncStrategy          = {
+                      [32m+[0m[0m apply = {
+                          [32m+[0m[0m force = (known after apply)
+                        }
+                      [32m+[0m[0m hook  = {
+                          [32m+[0m[0m force = (known after apply)
+                        }
+                    }
+                }
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m destination          = {
+                  [32m+[0m[0m name      = (known after apply)
+                  [32m+[0m[0m namespace = "lovaspont-prod"
+                  [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                }
+              [32m+[0m[0m ignoreDifferences    = (known after apply)
+              [32m+[0m[0m info                 = (known after apply)
+              [32m+[0m[0m project              = "lovaspont"
+              [32m+[0m[0m revisionHistoryLimit = (known after apply)
+              [32m+[0m[0m source               = {
+                  [32m+[0m[0m chart          = (known after apply)
+                  [32m+[0m[0m directory      = {
+                      [32m+[0m[0m exclude = (known after apply)
+                      [32m+[0m[0m include = (known after apply)
+                      [32m+[0m[0m jsonnet = {
+                          [32m+[0m[0m extVars = (known after apply)
+                          [32m+[0m[0m libs    = (known after apply)
+                          [32m+[0m[0m tlas    = (known after apply)
+                        }
+                      [32m+[0m[0m recurse = (known after apply)
+                    }
+                  [32m+[0m[0m helm           = {
+                      [32m+[0m[0m apiVersions             = (known after apply)
+                      [32m+[0m[0m fileParameters          = (known after apply)
+                      [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                      [32m+[0m[0m kubeVersion             = (known after apply)
+                      [32m+[0m[0m namespace               = (known after apply)
+                      [32m+[0m[0m parameters              = (known after apply)
+                      [32m+[0m[0m passCredentials         = (known after apply)
+                      [32m+[0m[0m releaseName             = (known after apply)
+                      [32m+[0m[0m skipCrds                = (known after apply)
+                      [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                      [32m+[0m[0m skipTests               = (known after apply)
+                      [32m+[0m[0m valueFiles              = (known after apply)
+                      [32m+[0m[0m values                  = (known after apply)
+                      [32m+[0m[0m valuesObject            = (known after apply)
+                      [32m+[0m[0m version                 = (known after apply)
+                    }
+                  [32m+[0m[0m kustomize      = {
+                      [32m+[0m[0m apiVersions               = (known after apply)
+                      [32m+[0m[0m commonAnnotations         = (known after apply)
+                      [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                      [32m+[0m[0m commonLabels              = (known after apply)
+                      [32m+[0m[0m components                = (known after apply)
+                      [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                      [32m+[0m[0m forceCommonLabels         = (known after apply)
+                      [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                      [32m+[0m[0m images                    = (known after apply)
+                      [32m+[0m[0m kubeVersion               = (known after apply)
+                      [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                      [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                      [32m+[0m[0m namePrefix                = (known after apply)
+                      [32m+[0m[0m nameSuffix                = (known after apply)
+                      [32m+[0m[0m namespace                 = (known after apply)
+                      [32m+[0m[0m patches                   = (known after apply)
+                      [32m+[0m[0m replicas                  = (known after apply)
+                      [32m+[0m[0m version                   = (known after apply)
+                    }
+                  [32m+[0m[0m name           = (known after apply)
+                  [32m+[0m[0m path           = "deploy/overlays/production"
+                  [32m+[0m[0m plugin         = {
+                      [32m+[0m[0m env        = (known after apply)
+                      [32m+[0m[0m name       = (known after apply)
+                      [32m+[0m[0m parameters = (known after apply)
+                    }
+                  [32m+[0m[0m ref            = (known after apply)
+                  [32m+[0m[0m repoURL        = "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git"
+                  [32m+[0m[0m tagPrefix      = (known after apply)
+                  [32m+[0m[0m targetRevision = "main"
+                }
+              [32m+[0m[0m sourceHydrator       = {
+                  [32m+[0m[0m drySource  = {
+                      [32m+[0m[0m directory      = {
+                          [32m+[0m[0m exclude = (known after apply)
+                          [32m+[0m[0m include = (known after apply)
+                          [32m+[0m[0m jsonnet = {
+                              [32m+[0m[0m extVars = (known after apply)
+                              [32m+[0m[0m libs    = (known after apply)
+                              [32m+[0m[0m tlas    = (known after apply)
+                            }
+                          [32m+[0m[0m recurse = (known after apply)
+                        }
+                      [32m+[0m[0m helm           = {
+                          [32m+[0m[0m apiVersions             = (known after apply)
+                          [32m+[0m[0m fileParameters          = (known after apply)
+                          [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                          [32m+[0m[0m kubeVersion             = (known after apply)
+                          [32m+[0m[0m namespace               = (known after apply)
+                          [32m+[0m[0m parameters              = (known after apply)
+                          [32m+[0m[0m passCredentials         = (known after apply)
+                          [32m+[0m[0m releaseName             = (known after apply)
+                          [32m+[0m[0m skipCrds                = (known after apply)
+                          [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                          [32m+[0m[0m skipTests               = (known after apply)
+                          [32m+[0m[0m valueFiles              = (known after apply)
+                          [32m+[0m[0m values                  = (known after apply)
+                          [32m+[0m[0m valuesObject            = (known after apply)
+                          [32m+[0m[0m version                 = (known after apply)
+                        }
+                      [32m+[0m[0m kustomize      = {
+                          [32m+[0m[0m apiVersions               = (known after apply)
+                          [32m+[0m[0m commonAnnotations         = (known after apply)
+                          [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                          [32m+[0m[0m commonLabels              = (known after apply)
+                          [32m+[0m[0m components                = (known after apply)
+                          [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                          [32m+[0m[0m forceCommonLabels         = (known after apply)
+                          [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                          [32m+[0m[0m images                    = (known after apply)
+                          [32m+[0m[0m kubeVersion               = (known after apply)
+                          [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                          [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                          [32m+[0m[0m namePrefix                = (known after apply)
+                          [32m+[0m[0m nameSuffix                = (known after apply)
+                          [32m+[0m[0m namespace                 = (known after apply)
+                          [32m+[0m[0m patches                   = (known after apply)
+                          [32m+[0m[0m replicas                  = (known after apply)
+                          [32m+[0m[0m version                   = (known after apply)
+                        }
+                      [32m+[0m[0m path           = (known after apply)
+                      [32m+[0m[0m plugin         = {
+                          [32m+[0m[0m env        = (known after apply)
+                          [32m+[0m[0m name       = (known after apply)
+                          [32m+[0m[0m parameters = (known after apply)
+                        }
+                      [32m+[0m[0m repoURL        = (known after apply)
+                      [32m+[0m[0m targetRevision = (known after apply)
+                    }
+                  [32m+[0m[0m hydrateTo  = {
+                      [32m+[0m[0m targetBranch = (known after apply)
+                    }
+                  [32m+[0m[0m syncSource = {
+                      [32m+[0m[0m path         = (known after apply)
+                      [32m+[0m[0m repoURL      = (known after apply)
+                      [32m+[0m[0m targetBranch = (known after apply)
+                    }
+                }
+              [32m+[0m[0m sources              = (known after apply)
+              [32m+[0m[0m syncPolicy           = {
+                  [32m+[0m[0m automated                = {
+                      [32m+[0m[0m allowEmpty = (known after apply)
+                      [32m+[0m[0m enabled    = true
+                      [32m+[0m[0m prune      = true
+                      [32m+[0m[0m selfHeal   = true
+                    }
+                  [32m+[0m[0m managedNamespaceMetadata = {
+                      [32m+[0m[0m annotations = (known after apply)
+                      [32m+[0m[0m labels      = (known after apply)
+                    }
+                  [32m+[0m[0m retry                    = {
+                      [32m+[0m[0m backoff = {
+                          [32m+[0m[0m duration    = "5s"
+                          [32m+[0m[0m factor      = 2
+                          [32m+[0m[0m maxDuration = "1m"
+                        }
+                      [32m+[0m[0m limit   = 3
+                      [32m+[0m[0m refresh = (known after apply)
+                    }
+                  [32m+[0m[0m syncOptions              = [
+                      [32m+[0m[0m "CreateNamespace=true",
+                      [32m+[0m[0m "PrunePropagationPolicy=foreground",
+                    ]
+                }
+            }
+        }
+    }
+
+[1m  # kubernetes_manifest.argocd_application_staging[0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_manifest" "argocd_application_staging" {
+      [32m+[0m[0m manifest = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "Application"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m finalizers = [
+                  [32m+[0m[0m "resources-finalizer.argocd.argoproj.io",
+                ]
+              [32m+[0m[0m name       = "lovaspont-staging"
+              [32m+[0m[0m namespace  = "argocd"
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m destination = {
+                  [32m+[0m[0m namespace = "lovaspont-staging"
+                  [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                }
+              [32m+[0m[0m project     = "lovaspont"
+              [32m+[0m[0m source      = {
+                  [32m+[0m[0m path           = "deploy/overlays/staging"
+                  [32m+[0m[0m repoURL        = "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git"
+                  [32m+[0m[0m targetRevision = "main"
+                }
+              [32m+[0m[0m syncPolicy  = {
+                  [32m+[0m[0m automated   = {
+                      [32m+[0m[0m enabled  = true
+                      [32m+[0m[0m prune    = true
+                      [32m+[0m[0m selfHeal = true
+                    }
+                  [32m+[0m[0m retry       = {
+                      [32m+[0m[0m backoff = {
+                          [32m+[0m[0m duration    = "5s"
+                          [32m+[0m[0m factor      = 2
+                          [32m+[0m[0m maxDuration = "1m"
+                        }
+                      [32m+[0m[0m limit   = 3
+                    }
+                  [32m+[0m[0m syncOptions = [
+                      [32m+[0m[0m "CreateNamespace=true",
+                      [32m+[0m[0m "PrunePropagationPolicy=foreground",
+                    ]
+                }
+            }
+        }
+      [32m+[0m[0m object   = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "Application"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m annotations                = (known after apply)
+              [32m+[0m[0m creationTimestamp          = (known after apply)
+              [32m+[0m[0m deletionGracePeriodSeconds = (known after apply)
+              [32m+[0m[0m deletionTimestamp          = (known after apply)
+              [32m+[0m[0m finalizers                 = [
+                  [32m+[0m[0m "resources-finalizer.argocd.argoproj.io",
+                ]
+              [32m+[0m[0m generateName               = (known after apply)
+              [32m+[0m[0m generation                 = (known after apply)
+              [32m+[0m[0m labels                     = (known after apply)
+              [32m+[0m[0m managedFields              = (known after apply)
+              [32m+[0m[0m name                       = "lovaspont-staging"
+              [32m+[0m[0m namespace                  = "argocd"
+              [32m+[0m[0m ownerReferences            = (known after apply)
+              [32m+[0m[0m resourceVersion            = (known after apply)
+              [32m+[0m[0m selfLink                   = (known after apply)
+              [32m+[0m[0m uid                        = (known after apply)
+            }
+          [32m+[0m[0m operation  = {
+              [32m+[0m[0m info        = (known after apply)
+              [32m+[0m[0m initiatedBy = {
+                  [32m+[0m[0m automated = (known after apply)
+                  [32m+[0m[0m username  = (known after apply)
+                }
+              [32m+[0m[0m retry       = {
+                  [32m+[0m[0m backoff = {
+                      [32m+[0m[0m duration    = (known after apply)
+                      [32m+[0m[0m factor      = (known after apply)
+                      [32m+[0m[0m maxDuration = (known after apply)
+                    }
+                  [32m+[0m[0m limit   = (known after apply)
+                  [32m+[0m[0m refresh = (known after apply)
+                }
+              [32m+[0m[0m sync        = {
+                  [32m+[0m[0m autoHealAttemptsCount = (known after apply)
+                  [32m+[0m[0m dryRun                = (known after apply)
+                  [32m+[0m[0m manifests             = (known after apply)
+                  [32m+[0m[0m prune                 = (known after apply)
+                  [32m+[0m[0m resources             = (known after apply)
+                  [32m+[0m[0m revision              = (known after apply)
+                  [32m+[0m[0m revisions             = (known after apply)
+                  [32m+[0m[0m source                = {
+                      [32m+[0m[0m chart          = (known after apply)
+                      [32m+[0m[0m directory      = {
+                          [32m+[0m[0m exclude = (known after apply)
+                          [32m+[0m[0m include = (known after apply)
+                          [32m+[0m[0m jsonnet = {
+                              [32m+[0m[0m extVars = (known after apply)
+                              [32m+[0m[0m libs    = (known after apply)
+                              [32m+[0m[0m tlas    = (known after apply)
+                            }
+                          [32m+[0m[0m recurse = (known after apply)
+                        }
+                      [32m+[0m[0m helm           = {
+                          [32m+[0m[0m apiVersions             = (known after apply)
+                          [32m+[0m[0m fileParameters          = (known after apply)
+                          [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                          [32m+[0m[0m kubeVersion             = (known after apply)
+                          [32m+[0m[0m namespace               = (known after apply)
+                          [32m+[0m[0m parameters              = (known after apply)
+                          [32m+[0m[0m passCredentials         = (known after apply)
+                          [32m+[0m[0m releaseName             = (known after apply)
+                          [32m+[0m[0m skipCrds                = (known after apply)
+                          [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                          [32m+[0m[0m skipTests               = (known after apply)
+                          [32m+[0m[0m valueFiles              = (known after apply)
+                          [32m+[0m[0m values                  = (known after apply)
+                          [32m+[0m[0m valuesObject            = (known after apply)
+                          [32m+[0m[0m version                 = (known after apply)
+                        }
+                      [32m+[0m[0m kustomize      = {
+                          [32m+[0m[0m apiVersions               = (known after apply)
+                          [32m+[0m[0m commonAnnotations         = (known after apply)
+                          [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                          [32m+[0m[0m commonLabels              = (known after apply)
+                          [32m+[0m[0m components                = (known after apply)
+                          [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                          [32m+[0m[0m forceCommonLabels         = (known after apply)
+                          [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                          [32m+[0m[0m images                    = (known after apply)
+                          [32m+[0m[0m kubeVersion               = (known after apply)
+                          [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                          [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                          [32m+[0m[0m namePrefix                = (known after apply)
+                          [32m+[0m[0m nameSuffix                = (known after apply)
+                          [32m+[0m[0m namespace                 = (known after apply)
+                          [32m+[0m[0m patches                   = (known after apply)
+                          [32m+[0m[0m replicas                  = (known after apply)
+                          [32m+[0m[0m version                   = (known after apply)
+                        }
+                      [32m+[0m[0m name           = (known after apply)
+                      [32m+[0m[0m path           = (known after apply)
+                      [32m+[0m[0m plugin         = {
+                          [32m+[0m[0m env        = (known after apply)
+                          [32m+[0m[0m name       = (known after apply)
+                          [32m+[0m[0m parameters = (known after apply)
+                        }
+                      [32m+[0m[0m ref            = (known after apply)
+                      [32m+[0m[0m repoURL        = (known after apply)
+                      [32m+[0m[0m tagPrefix      = (known after apply)
+                      [32m+[0m[0m targetRevision = (known after apply)
+                    }
+                  [32m+[0m[0m sources               = (known after apply)
+                  [32m+[0m[0m syncOptions           = (known after apply)
+                  [32m+[0m[0m syncStrategy          = {
+                      [32m+[0m[0m apply = {
+                          [32m+[0m[0m force = (known after apply)
+                        }
+                      [32m+[0m[0m hook  = {
+                          [32m+[0m[0m force = (known after apply)
+                        }
+                    }
+                }
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m destination          = {
+                  [32m+[0m[0m name      = (known after apply)
+                  [32m+[0m[0m namespace = "lovaspont-staging"
+                  [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                }
+              [32m+[0m[0m ignoreDifferences    = (known after apply)
+              [32m+[0m[0m info                 = (known after apply)
+              [32m+[0m[0m project              = "lovaspont"
+              [32m+[0m[0m revisionHistoryLimit = (known after apply)
+              [32m+[0m[0m source               = {
+                  [32m+[0m[0m chart          = (known after apply)
+                  [32m+[0m[0m directory      = {
+                      [32m+[0m[0m exclude = (known after apply)
+                      [32m+[0m[0m include = (known after apply)
+                      [32m+[0m[0m jsonnet = {
+                          [32m+[0m[0m extVars = (known after apply)
+                          [32m+[0m[0m libs    = (known after apply)
+                          [32m+[0m[0m tlas    = (known after apply)
+                        }
+                      [32m+[0m[0m recurse = (known after apply)
+                    }
+                  [32m+[0m[0m helm           = {
+                      [32m+[0m[0m apiVersions             = (known after apply)
+                      [32m+[0m[0m fileParameters          = (known after apply)
+                      [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                      [32m+[0m[0m kubeVersion             = (known after apply)
+                      [32m+[0m[0m namespace               = (known after apply)
+                      [32m+[0m[0m parameters              = (known after apply)
+                      [32m+[0m[0m passCredentials         = (known after apply)
+                      [32m+[0m[0m releaseName             = (known after apply)
+                      [32m+[0m[0m skipCrds                = (known after apply)
+                      [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                      [32m+[0m[0m skipTests               = (known after apply)
+                      [32m+[0m[0m valueFiles              = (known after apply)
+                      [32m+[0m[0m values                  = (known after apply)
+                      [32m+[0m[0m valuesObject            = (known after apply)
+                      [32m+[0m[0m version                 = (known after apply)
+                    }
+                  [32m+[0m[0m kustomize      = {
+                      [32m+[0m[0m apiVersions               = (known after apply)
+                      [32m+[0m[0m commonAnnotations         = (known after apply)
+                      [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                      [32m+[0m[0m commonLabels              = (known after apply)
+                      [32m+[0m[0m components                = (known after apply)
+                      [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                      [32m+[0m[0m forceCommonLabels         = (known after apply)
+                      [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                      [32m+[0m[0m images                    = (known after apply)
+                      [32m+[0m[0m kubeVersion               = (known after apply)
+                      [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                      [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                      [32m+[0m[0m namePrefix                = (known after apply)
+                      [32m+[0m[0m nameSuffix                = (known after apply)
+                      [32m+[0m[0m namespace                 = (known after apply)
+                      [32m+[0m[0m patches                   = (known after apply)
+                      [32m+[0m[0m replicas                  = (known after apply)
+                      [32m+[0m[0m version                   = (known after apply)
+                    }
+                  [32m+[0m[0m name           = (known after apply)
+                  [32m+[0m[0m path           = "deploy/overlays/staging"
+                  [32m+[0m[0m plugin         = {
+                      [32m+[0m[0m env        = (known after apply)
+                      [32m+[0m[0m name       = (known after apply)
+                      [32m+[0m[0m parameters = (known after apply)
+                    }
+                  [32m+[0m[0m ref            = (known after apply)
+                  [32m+[0m[0m repoURL        = "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git"
+                  [32m+[0m[0m tagPrefix      = (known after apply)
+                  [32m+[0m[0m targetRevision = "main"
+                }
+              [32m+[0m[0m sourceHydrator       = {
+                  [32m+[0m[0m drySource  = {
+                      [32m+[0m[0m directory      = {
+                          [32m+[0m[0m exclude = (known after apply)
+                          [32m+[0m[0m include = (known after apply)
+                          [32m+[0m[0m jsonnet = {
+                              [32m+[0m[0m extVars = (known after apply)
+                              [32m+[0m[0m libs    = (known after apply)
+                              [32m+[0m[0m tlas    = (known after apply)
+                            }
+                          [32m+[0m[0m recurse = (known after apply)
+                        }
+                      [32m+[0m[0m helm           = {
+                          [32m+[0m[0m apiVersions             = (known after apply)
+                          [32m+[0m[0m fileParameters          = (known after apply)
+                          [32m+[0m[0m ignoreMissingValueFiles = (known after apply)
+                          [32m+[0m[0m kubeVersion             = (known after apply)
+                          [32m+[0m[0m namespace               = (known after apply)
+                          [32m+[0m[0m parameters              = (known after apply)
+                          [32m+[0m[0m passCredentials         = (known after apply)
+                          [32m+[0m[0m releaseName             = (known after apply)
+                          [32m+[0m[0m skipCrds                = (known after apply)
+                          [32m+[0m[0m skipSchemaValidation    = (known after apply)
+                          [32m+[0m[0m skipTests               = (known after apply)
+                          [32m+[0m[0m valueFiles              = (known after apply)
+                          [32m+[0m[0m values                  = (known after apply)
+                          [32m+[0m[0m valuesObject            = (known after apply)
+                          [32m+[0m[0m version                 = (known after apply)
+                        }
+                      [32m+[0m[0m kustomize      = {
+                          [32m+[0m[0m apiVersions               = (known after apply)
+                          [32m+[0m[0m commonAnnotations         = (known after apply)
+                          [32m+[0m[0m commonAnnotationsEnvsubst = (known after apply)
+                          [32m+[0m[0m commonLabels              = (known after apply)
+                          [32m+[0m[0m components                = (known after apply)
+                          [32m+[0m[0m forceCommonAnnotations    = (known after apply)
+                          [32m+[0m[0m forceCommonLabels         = (known after apply)
+                          [32m+[0m[0m ignoreMissingComponents   = (known after apply)
+                          [32m+[0m[0m images                    = (known after apply)
+                          [32m+[0m[0m kubeVersion               = (known after apply)
+                          [32m+[0m[0m labelIncludeTemplates     = (known after apply)
+                          [32m+[0m[0m labelWithoutSelector      = (known after apply)
+                          [32m+[0m[0m namePrefix                = (known after apply)
+                          [32m+[0m[0m nameSuffix                = (known after apply)
+                          [32m+[0m[0m namespace                 = (known after apply)
+                          [32m+[0m[0m patches                   = (known after apply)
+                          [32m+[0m[0m replicas                  = (known after apply)
+                          [32m+[0m[0m version                   = (known after apply)
+                        }
+                      [32m+[0m[0m path           = (known after apply)
+                      [32m+[0m[0m plugin         = {
+                          [32m+[0m[0m env        = (known after apply)
+                          [32m+[0m[0m name       = (known after apply)
+                          [32m+[0m[0m parameters = (known after apply)
+                        }
+                      [32m+[0m[0m repoURL        = (known after apply)
+                      [32m+[0m[0m targetRevision = (known after apply)
+                    }
+                  [32m+[0m[0m hydrateTo  = {
+                      [32m+[0m[0m targetBranch = (known after apply)
+                    }
+                  [32m+[0m[0m syncSource = {
+                      [32m+[0m[0m path         = (known after apply)
+                      [32m+[0m[0m repoURL      = (known after apply)
+                      [32m+[0m[0m targetBranch = (known after apply)
+                    }
+                }
+              [32m+[0m[0m sources              = (known after apply)
+              [32m+[0m[0m syncPolicy           = {
+                  [32m+[0m[0m automated                = {
+                      [32m+[0m[0m allowEmpty = (known after apply)
+                      [32m+[0m[0m enabled    = true
+                      [32m+[0m[0m prune      = true
+                      [32m+[0m[0m selfHeal   = true
+                    }
+                  [32m+[0m[0m managedNamespaceMetadata = {
+                      [32m+[0m[0m annotations = (known after apply)
+                      [32m+[0m[0m labels      = (known after apply)
+                    }
+                  [32m+[0m[0m retry                    = {
+                      [32m+[0m[0m backoff = {
+                          [32m+[0m[0m duration    = "5s"
+                          [32m+[0m[0m factor      = 2
+                          [32m+[0m[0m maxDuration = "1m"
+                        }
+                      [32m+[0m[0m limit   = 3
+                      [32m+[0m[0m refresh = (known after apply)
+                    }
+                  [32m+[0m[0m syncOptions              = [
+                      [32m+[0m[0m "CreateNamespace=true",
+                      [32m+[0m[0m "PrunePropagationPolicy=foreground",
+                    ]
+                }
+            }
+        }
+    }
+
+[1m  # kubernetes_manifest.argocd_project[0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_manifest" "argocd_project" {
+      [32m+[0m[0m manifest = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "AppProject"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m name      = "lovaspont"
+              [32m+[0m[0m namespace = "argocd"
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m clusterResourceWhitelist = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m group = ""
+                      [32m+[0m[0m kind  = "Namespace"
+                    },
+                ]
+              [32m+[0m[0m description              = "LovasPont – csak a saját repository és a két saját namespace"
+              [32m+[0m[0m destinations             = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m namespace = "lovaspont-staging"
+                      [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m namespace = "lovaspont-prod"
+                      [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                    },
+                ]
+              [32m+[0m[0m sourceRepos              = [
+                  [32m+[0m[0m "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git",
+                ]
+            }
+        }
+      [32m+[0m[0m object   = {
+          [32m+[0m[0m apiVersion = "argoproj.io/v1alpha1"
+          [32m+[0m[0m kind       = "AppProject"
+          [32m+[0m[0m metadata   = {
+              [32m+[0m[0m annotations                = (known after apply)
+              [32m+[0m[0m creationTimestamp          = (known after apply)
+              [32m+[0m[0m deletionGracePeriodSeconds = (known after apply)
+              [32m+[0m[0m deletionTimestamp          = (known after apply)
+              [32m+[0m[0m finalizers                 = (known after apply)
+              [32m+[0m[0m generateName               = (known after apply)
+              [32m+[0m[0m generation                 = (known after apply)
+              [32m+[0m[0m labels                     = (known after apply)
+              [32m+[0m[0m managedFields              = (known after apply)
+              [32m+[0m[0m name                       = "lovaspont"
+              [32m+[0m[0m namespace                  = "argocd"
+              [32m+[0m[0m ownerReferences            = (known after apply)
+              [32m+[0m[0m resourceVersion            = (known after apply)
+              [32m+[0m[0m selfLink                   = (known after apply)
+              [32m+[0m[0m uid                        = (known after apply)
+            }
+          [32m+[0m[0m spec       = {
+              [32m+[0m[0m clusterResourceBlacklist        = (known after apply)
+              [32m+[0m[0m clusterResourceWhitelist        = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m group = ""
+                      [32m+[0m[0m kind  = "Namespace"
+                      [32m+[0m[0m name  = (known after apply)
+                    },
+                ]
+              [32m+[0m[0m description                     = "LovasPont – csak a saját repository és a két saját namespace"
+              [32m+[0m[0m destinationServiceAccounts      = (known after apply)
+              [32m+[0m[0m destinations                    = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m name      = (known after apply)
+                      [32m+[0m[0m namespace = "lovaspont-staging"
+                      [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m name      = (known after apply)
+                      [32m+[0m[0m namespace = "lovaspont-prod"
+                      [32m+[0m[0m server    = "https://kubernetes.default.svc"
+                    },
+                ]
+              [32m+[0m[0m namespaceResourceBlacklist      = (known after apply)
+              [32m+[0m[0m namespaceResourceWhitelist      = (known after apply)
+              [32m+[0m[0m orphanedResources               = {
+                  [32m+[0m[0m ignore = (known after apply)
+                  [32m+[0m[0m warn   = (known after apply)
+                }
+              [32m+[0m[0m permitOnlyProjectScopedClusters = (known after apply)
+              [32m+[0m[0m roles                           = (known after apply)
+              [32m+[0m[0m signatureKeys                   = (known after apply)
+              [32m+[0m[0m sourceIntegrity                 = {
+                  [32m+[0m[0m git = {
+                      [32m+[0m[0m policies = (known after apply)
+                    }
+                }
+              [32m+[0m[0m sourceNamespaces                = (known after apply)
+              [32m+[0m[0m sourceRepos                     = [
+                  [32m+[0m[0m "git://lovaspont-git.gitops-system.svc.cluster.local/lovaspont.git",
+                ]
+              [32m+[0m[0m syncWindows                     = (known after apply)
+            }
+        }
+    }
+
+[1m  # kubernetes_namespace_v1.prod[0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_namespace_v1" "prod" {
+      [32m+[0m[0m id                               = (known after apply)
+      [32m+[0m[0m wait_for_default_service_account = false
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "app.kubernetes.io/part-of" = "lovaspont"
+              [32m+[0m[0m "environment"               = "production"
+              [32m+[0m[0m "managed-by"                = "terraform"
+            }
+          [32m+[0m[0m name             = "lovaspont-prod"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+    }
+
+[1m  # kubernetes_namespace_v1.staging[0m will be created
+[0m  [32m+[0m[0m resource "kubernetes_namespace_v1" "staging" {
+      [32m+[0m[0m id                               = (known after apply)
+      [32m+[0m[0m wait_for_default_service_account = false
+
+      [32m+[0m[0m metadata {
+          [32m+[0m[0m generation       = (known after apply)
+          [32m+[0m[0m labels           = {
+              [32m+[0m[0m "app.kubernetes.io/part-of" = "lovaspont"
+              [32m+[0m[0m "environment"               = "staging"
+              [32m+[0m[0m "managed-by"                = "terraform"
+            }
+          [32m+[0m[0m name             = "lovaspont-staging"
+          [32m+[0m[0m resource_version = (known after apply)
+          [32m+[0m[0m uid              = (known after apply)
+        }
+    }
+
+[1mPlan:[0m 5 to add, 0 to change, 0 to destroy.
+[0m
+Changes to Outputs:
+  [32m+[0m[0m argocd_applications = [
+      [32m+[0m[0m "lovaspont-staging",
+      [32m+[0m[0m "lovaspont-prod",
+    ]
+  [32m+[0m[0m prod_namespace      = "lovaspont-prod"
+  [32m+[0m[0m staging_namespace   = "lovaspont-staging"
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: /tmp/opencode/lovaspont.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/tmp/opencode/lovaspont.tfplan"

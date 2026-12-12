@@ -1,0 +1,6 @@
+GET /bookings 200: 80
+GET /horses 200: 80
+POST /bookings 409: 126
+POST /bookings 500 (injected): 40
+összes kérés: 326
+load finished at 2026-12-12T22:36:28+01:00

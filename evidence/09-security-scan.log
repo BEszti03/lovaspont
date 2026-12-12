@@ -1,0 +1,84 @@
+== tool versions ==
+8.30.1
+Version: 0.77.0
+Application:   syft
+
+== gitleaks (teljes Git-történet) ==
+[90m10:08PM[0m [32mINF[0m [1m5 commits scanned.[0m
+[90m10:08PM[0m [32mINF[0m [1mscanned ~111112 bytes (111.11 KB) in 180ms[0m
+[90m10:08PM[0m [32mINF[0m [1mno leaks found[0m
+gitleaks: OK
+
+== trivy fs (vulnerability, misconfig, secret) ==
+trivy fs: OK
+
+== syft SBOM ==
+[0000]  WARN no explicit name and version provided for directory source, deriving artifact ID from the given path (which is not ideal)
+SBOM: evidence/sbom.spdx.json
+
+== image build + trivy image ==
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.40kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 173B done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 10.44kB done
+#7 DONE 0.0s
+
+#8 [builder 2/4] WORKDIR /build
+#8 CACHED
+
+#9 [runtime 2/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+#9 CACHED
+
+#10 [runtime 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [builder 4/4] RUN pip install --prefix=/install -r requirements.txt
+#11 CACHED
+
+#12 [builder 3/4] COPY requirements.txt .
+#12 CACHED
+
+#13 [runtime 4/7] COPY --from=builder /install /usr/local
+#13 CACHED
+
+#14 [runtime 5/7] COPY --chown=root:root app ./app
+#14 DONE 0.1s
+
+#15 [runtime 6/7] COPY --chown=root:root alembic ./alembic
+#15 DONE 0.1s
+
+#16 [runtime 7/7] COPY --chown=root:root alembic.ini ./
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.8s done
+#17 writing image sha256:b202f504919943fab41e04ff0195feafbb395e32744450d6b31a1bb9042814df done
+#17 naming to docker.io/lovaspont/api:7b74c2df9117 done
+#17 DONE 0.8s
+image: lovaspont/api:7b74c2df9117
+image id: sha256:b202f504919943fab41e04ff0195feafbb395e32744450d6b31a1bb9042814df
+built at: 2026-12-12T22:09:02+01:00
+trivy image: OK (lovaspont/api:7b74c2df9117)
+
+security scan finished: 2026-12-12T22:09:04+01:00
