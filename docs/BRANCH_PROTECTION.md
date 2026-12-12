@@ -27,6 +27,11 @@ A `ci-ok` job minden szükséges job eredményét ellenőrzi (lint, unit,
 integration, E2E, container-security), és elbukik, ha bármelyik nem
 `success`.
 
+A release workflow a `GITOPS_TOKEN` repository secretet használja a main-re
+történő deploy commitokhoz. Ha a main védett, ennek a PAT-nek bypass joggal
+kell rendelkeznie (vagy a deploy commit PR-en keresztül megy). Enélkül a
+`GITHUB_TOKEN` érvényes, de a védett ágra nem tud pusholni.
+
 > A repository egyelőre nem lett GitHubra publikálva, ezért a beállítás
 > éles GitHub-oldali screenshotja/exportja nem készült el. A workflow és a
 > JSON konfiguráció készen áll; publikálás után egy paranccsal alkalmazható.
