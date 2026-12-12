@@ -12,6 +12,7 @@ replicas:
 
 images:
   - name: lovaspont/api
+    newTag: 08991b62aba2
 
 patches:
   - path: config-patch.yaml
