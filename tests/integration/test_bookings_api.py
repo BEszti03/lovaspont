@@ -50,6 +50,17 @@ def test_available_horses_excludes_booked_horse(client) -> None:
     assert horses[1]["id"] in {row["id"] for row in available.json()}
 
 
+def test_availability_accepts_multi_day_range(client) -> None:
+    start = datetime(2027, 7, 1, 0, 0, tzinfo=UTC)
+    end = datetime(2027, 7, 3, 0, 0, tzinfo=UTC)
+    response = client.get(
+        "/horses/available",
+        params={"start": start.isoformat(), "end": end.isoformat()},
+    )
+    assert response.status_code == 200, response.text
+    assert len(response.json()) == 3
+
+
 def test_booking_is_created_listed_and_duplicate_is_rejected(client) -> None:
     start = datetime(2027, 6, 2, 9, 0, tzinfo=UTC)
     end = start + timedelta(hours=1)

@@ -9,7 +9,15 @@ from sqlalchemy.orm import Session
 from app import metrics
 from app.config import Settings
 from app.models import Booking, Horse, Instructor
-from app.rules import Interval, Violation, day_bounds, validate_booking
+from app.rules import (
+    Interval,
+    Violation,
+    booked_hours_on_day,
+    day_bounds,
+    gap_conflict,
+    overlaps,
+    validate_booking,
+)
 from app.schemas import BookingCreate, BookingOut
 
 UTC = UTC
@@ -156,7 +164,19 @@ def delete_booking(session: Session, booking_id: int) -> bool:
 def available_horses(
     session: Session, start: datetime, end: datetime, settings: Settings
 ) -> list[Horse]:
-    interval = _validate_interval(start, end, settings)
+    """Szabad lovak egy tetszőleges időszakra.
+
+    Az ütközés és a szünet minden hosszúságú intervallumra érvényes. A napi
+    óralimit csak akkor vizsgáljuk, ha a kért időszak ugyanarra az UTC-napra
+    esik és legfeljebb egy foglalás hosszú, mert egy többnapos
+    rendelkezésre-állás lekérdezésnél a napi limit nem értelmezhető
+    foglalásként.
+    """
+    try:
+        interval = Interval(start, end)
+    except ValueError as exc:
+        raise InvalidBooking("A foglalás végének később kell lennie a kezdésnél.") from exc
+
     window_start, window_end = _window(interval, settings)
     metrics.AVAILABILITY_REQUESTS.inc()
 
@@ -179,15 +199,22 @@ def available_horses(
     for row in rows:
         by_horse[row.horse_id].append(row)
 
+    same_day = interval.start.date() == interval.end.date()
+    duration_hours = (interval.end - interval.start).total_seconds() / 3600.0
+    check_daily_limit = same_day and duration_hours <= settings.max_booking_hours
+
     result: list[Horse] = []
     for horse in horses:
-        violations = validate_booking(
-            interval,
-            [Interval(b.start_time, b.end_time) for b in by_horse[horse.id]],
-            [],
-            max_daily_hours=settings.max_daily_hours,
-            min_gap_minutes=settings.min_gap_minutes,
-        )
-        if not violations:
-            result.append(horse)
+        intervals = [Interval(b.start_time, b.end_time) for b in by_horse[horse.id]]
+        if any(overlaps(interval, existing) for existing in intervals):
+            continue
+        if any(
+            gap_conflict(interval, existing, settings.min_gap_minutes) for existing in intervals
+        ):
+            continue
+        if check_daily_limit:
+            already = booked_hours_on_day(intervals, interval.start.date())
+            if already + duration_hours > settings.max_daily_hours + 1e-9:
+                continue
+        result.append(horse)
     return result
