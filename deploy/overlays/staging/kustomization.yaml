@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lovaspont-staging
+
+resources:
+  - ../../base
+
+replicas:
+  - name: api
+    count: 2
+
+images:
+  - name: lovaspont/api
+    newTag: v0.1.0
+
+patches:
+  - path: config-patch.yaml
+
+labels:
+  - pairs:
+      environment: staging
+    includeSelectors: false

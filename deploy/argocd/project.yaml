@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lovaspont
+  namespace: argocd
+spec:
+  description: LovasPont – csak a saját repository és a két saját namespace
+  sourceRepos:
+    - REPO_URL_PLACEHOLDER
+  destinations:
+    - namespace: lovaspont-staging
+      server: https://kubernetes.default.svc
+    - namespace: lovaspont-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
