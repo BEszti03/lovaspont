@@ -7,10 +7,10 @@ vannak, a hivatkozott commitok a Git-történetben.
 - **Futtatás dátuma:** 2026-12-12
 - **Környezet:** Linux, Docker 29.9.3, Docker Compose v5.7.1,
   kind node v1.34.11, Argo CD v3.5.3
-- **Utolsó alkalmazás-commit:** `6b618b8` (a deploy commitok ettől
+- **Utolsó alkalmazás-commit:** `1afc2f2` (a deploy commitok ettől
   származtatott image taget használnak)
-- **Deployolt image:** `lovaspont/api:6b618b8`, digest
-  `sha256:4981f70d259d9b253364100e5a17441ae1dafcc18d545c6e5583f0e1519e9a5d`
+- **Deployolt image:** `lovaspont/api:1afc2f2`, digest
+  `sha256:cb16b5166bc7d9f4821a4a442dafd8b919a190e6bdb1e706646bbeb0924c3550`
   ([`11-image-digest.txt`](../evidence/11-image-digest.txt))
 - **GitHub publikálás:** a felhasználó kérésére a repó egyelőre nem publikus
   GitHub remote-on van, ezért GitHub-futáslinkek helyett a **hasonló
@@ -92,13 +92,13 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
 
 ### 2.2 Artifact és security
 
-- A saját image commit-sha taggel épül (`lovaspont/api:6b618b8`), a base
+- A saját image commit-sha taggel épül (`lovaspont/api:1afc2f2`), a base
   image-ek tag + digest formában rögzítettek a `Dockerfile`-ban és a
   compose/manifestekben.
 - A release workflow GHCR-be pushol, és a **digestet** írja a deploy
   overlaybe; `latest` sehol nincs.
 - Image digest bizonyíték: [`11-image-digest.txt`](../evidence/11-image-digest.txt)
-  (Docker image ID + containerd manifest digest `sha256:4981f70d...`).
+  (Docker image ID + containerd manifest digest `sha256:cb16b516...`).
 - SBOM: [`sbom.spdx.json`](../evidence/sbom.spdx.json) (Syft, SPDX 2.3).
 - Trivy fs + image: [`09-security-scan.log`](../evidence/09-security-scan.log),
   [`trivy-fs.json`](../evidence/trivy-fs.json),
@@ -116,7 +116,7 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
 
 - Két környezet: `lovaspont-staging` (2 replica) és `lovaspont-prod`
   (3 replica), külön PostgreSQL StatefulSet + PVC.
-- Sikeres staging deploy, image `6b618b8`:
+- Sikeres staging deploy, image `1afc2f2`:
   [`12-deploy-staging.log`](../evidence/12-deploy-staging.log).
 - Ugyanaz az immutábilis tag productionbe:
   [`13-deploy-production.log`](../evidence/13-deploy-production.log).
@@ -144,8 +144,9 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
   [`11-argocd-staging.yaml`](../evidence/11-argocd-staging.yaml).
 - A deploy nem kézi `kubectl apply`: a `scripts/deploy.sh` commitolja a kívánt
   image-et, pusholja, majd az Argo szinkronizál. A commitok:
-  `b9f25ca` (staging), `caa9dc1` (production), `a1f73f9` (a digest-kísérlet
-  visszavonása után a tiszta tag-alapú állapot).
+  `2321168` (staging), `cbfab30` (production), `a1f73f9` (a digest-kísérlet
+  visszavonása után a tiszta tag-alapú állapot). A deploy commitok a
+  `1afc2f2` alkalmazás-commitból épült image-et rögzítik.
 
 ### 3.2 IaC
 
