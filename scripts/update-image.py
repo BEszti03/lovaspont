@@ -18,9 +18,11 @@ def main() -> int:
     parser.add_argument("--tag")
     parser.add_argument("--digest")
     args = parser.parse_args()
+    if not args.tag and not args.digest:
+        parser.error("legalább --tag vagy --digest szükséges")
 
     text = args.overlay.read_text(encoding="utf-8")
-    lines = [f"images:", f"  - name: {args.name}"]
+    lines = ["images:", f"  - name: {args.name}"]
     if args.new_name and args.new_name != args.name:
         lines.append(f"    newName: {args.new_name}")
     if args.tag:

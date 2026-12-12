@@ -39,7 +39,7 @@ else
   echo "build skipped (SKIP_BUILD=1), tag=$TAG"
 fi
 
-TAG="$TAG" IMAGE="$IMAGE" python3 scripts/update-image.py "$OVERLAY"
+python3 scripts/update-image.py "$OVERLAY" --name "$IMAGE" --tag "$TAG"
 git add "$OVERLAY"
 if git diff --cached --quiet; then
   echo "nincs változás a kívánt állapotban"
@@ -78,6 +78,17 @@ if ! wait_healthy; then
   fi
   exit 1
 fi
+
+RUNNING_IMAGE="$("$KUBECTL_BIN" -n "$NS" get deployment api -o jsonpath='{.spec.template.spec.containers[0].image}' 2>/dev/null || true)"
+echo "running image: ${RUNNING_IMAGE:-?}"
+case "$RUNNING_IMAGE" in
+  *":${TAG}"|*"@sha256:${TAG#sha256:}") ;;
+  *)
+    echo "!!! a futó image nem a kívánt verzió (várt: $TAG)" >&2
+    if [ "$PUSHED" = "1" ]; then scripts/rollback.sh "$ENVIRONMENT" || true; fi
+    exit 1
+    ;;
+esac
 
 echo "rollout ok; smoke teszt port-forwarddal"
 PF_PORT="${SMOKE_PORT:-18080}"
