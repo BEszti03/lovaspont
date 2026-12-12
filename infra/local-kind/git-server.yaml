@@ -1,0 +1,73 @@
+# Helyi labor Git-szerver a kind klaszterhez.
+# Éles/GitHub használat esetén erre nincs szükség: az Argo CD a valódi
+# repositoryt szinkronizálja. Ez a manifest csak a reprodukálható helyi
+# GitOps-bemutatót szolgálja.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lovaspont-git
+  namespace: gitops-system
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lovaspont-git
+  namespace: gitops-system
+  labels:
+    app: lovaspont-git
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lovaspont-git
+  template:
+    metadata:
+      labels:
+        app: lovaspont-git
+    spec:
+      containers:
+        - name: git
+          image: lovaspont/git-daemon:0.1.0
+          imagePullPolicy: IfNotPresent
+          command: ["git"]
+          args:
+            - daemon
+            - --reuseaddr
+            - --base-path=/srv/git
+            - --export-all
+            - --enable=receive-pack
+            - --verbose
+            - --listen=0.0.0.0
+            - /srv/git
+          ports:
+            - name: git
+              containerPort: 9418
+          readinessProbe:
+            tcpSocket:
+              port: git
+            periodSeconds: 2
+          volumeMounts:
+            - name: repos
+              mountPath: /srv/git
+      volumes:
+        - name: repos
+          persistentVolumeClaim:
+            claimName: lovaspont-git
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lovaspont-git
+  namespace: gitops-system
+spec:
+  selector:
+    app: lovaspont-git
+  ports:
+    - name: git
+      port: 9418
+      targetPort: git

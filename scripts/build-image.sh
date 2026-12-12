@@ -18,7 +18,11 @@ echo "image: ${IMAGE}:${TAG}"
 echo "image id: ${IMAGE_ID}"
 
 if [ -n "$KIND_CLUSTER" ]; then
-  "$KIND_BIN" load docker-image "${IMAGE}:${TAG}" --name "$KIND_CLUSTER"
+  if ! "$KIND_BIN" load docker-image "${IMAGE}:${TAG}" --name "$KIND_CLUSTER"; then
+    KIND_NODE="${KIND_NODE:-${KIND_CLUSTER}-control-plane}"
+    echo "kind load failed; fallback: ctr import into ${KIND_NODE}"
+    docker save "${IMAGE}:${TAG}" | docker exec -i "$KIND_NODE" ctr -n k8s.io images import -
+  fi
   echo "loaded into kind cluster: ${KIND_CLUSTER}"
 fi
 
