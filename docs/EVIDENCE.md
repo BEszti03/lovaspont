@@ -158,8 +158,10 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
   [`15-terraform-plan.log`](../evidence/15-terraform-plan.log).
 - `terraform apply` (5 hozzáadva, 0 változás, 0 törlés):
   [`16-terraform-apply.log`](../evidence/16-terraform-apply.log).
-- Teljes újraépítés: `scripts/bootstrap-cluster.sh` (kind + Argo CD) majd
-  `scripts/bootstrap-gitops.sh` (Terraform + Argo appök). Részletek:
+- Teljes újraépítés egy paranccsal: `REPO_URL=... make bootstrap`
+  ([`scripts/bootstrap-all.sh`](../scripts/bootstrap-all.sh)), amely kindet +
+  Argo CD-t telepít, image-et buildel/loadol, majd Terraformmal létrehozza a
+  névtereket és Argo Applicationöket. Részletek:
   [`RUNBOOK.md`](RUNBOOK.md) 3. szakasz.
 
 ### 3.3 Observability és SLO
