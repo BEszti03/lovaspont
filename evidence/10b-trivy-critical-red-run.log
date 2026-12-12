@@ -55,3 +55,5 @@ Total: 7 (CRITICAL: 7)
 │             │                │          │        │                   │                  │ expressions on 32-bit builds...                            │
 │             │                │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-8376                  │
 └─────────────┴────────────────┴──────────┴────────┴───────────────────┴──────────────────┴────────────────────────────────────────────────────────────┘
+
+actual exit code: 1 (build gate fails on CRITICAL)
