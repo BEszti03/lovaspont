@@ -41,6 +41,11 @@ if ! docker image inspect "${IMAGE}:${TAG}" >/dev/null 2>&1; then
 fi
 "$TRIVY" image --severity CRITICAL --exit-code 1 --ignore-unfixed --quiet \
   --format json --output evidence/trivy-image.json "${IMAGE}:${TAG}"
+# A base image környezeti változói között lehet a nyilvános GPG_KEY, amit a
+# secret scanner nagy entrópiájú kulcsként jelezhet. A bizonyítékhoz csak a
+# sebezhetőségi eredmény kell, a konténer metaadat nem.
+jq 'del(.Metadata)' evidence/trivy-image.json > evidence/trivy-image.json.tmp
+mv evidence/trivy-image.json.tmp evidence/trivy-image.json
 echo "trivy image: OK (${IMAGE}:${TAG})"
 echo
 
