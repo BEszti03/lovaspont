@@ -20,14 +20,19 @@ if ! grep -q "$EXPECTED" "$OVERLAY"; then
 fi
 
 echo "=== promote $ENVIRONMENT digest=$DIGEST ==="
+REVISION="$(git rev-parse HEAD)"
 "$KUBECTL_BIN" -n argocd annotate application "$APP" argocd.argoproj.io/refresh=normal --overwrite >/dev/null || true
 
 deadline=$(( $(date +%s) + DEPLOY_TIMEOUT ))
 while [ "$(date +%s)" -lt "$deadline" ]; do
   sync="$("$KUBECTL_BIN" -n argocd get application "$APP" -o jsonpath='{.status.sync.status}' 2>/dev/null || true)"
   health="$("$KUBECTL_BIN" -n argocd get application "$APP" -o jsonpath='{.status.health.status}' 2>/dev/null || true)"
-  echo "argo: sync=${sync:-?} health=${health:-?}"
+  revision="$("$KUBECTL_BIN" -n argocd get application "$APP" -o jsonpath='{.status.sync.revision}' 2>/dev/null || true)"
+  image="$("$KUBECTL_BIN" -n "$NS" get deployment api -o jsonpath='{.spec.template.spec.containers[0].image}' 2>/dev/null || true)"
+  echo "argo: sync=${sync:-?} health=${health:-?} revision=${revision:0:12} image=${image:-?}"
   if [ "$sync" = "Synced" ] && [ "$health" = "Healthy" ] && \
+     [ "${revision:0:12}" = "${REVISION:0:12}" ] && \
+     [[ "$image" == *"$EXPECTED"* ]] && \
      "$KUBECTL_BIN" -n "$NS" rollout status deployment/api --timeout=120s; then
     PF_PORT="${SMOKE_PORT:-18082}"
     "$KUBECTL_BIN" -n "$NS" port-forward svc/api "${PF_PORT}:80" >/tmp/lovaspont-promote-port-forward.log 2>&1 &
