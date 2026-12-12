@@ -1,0 +1,32 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "staging vagy production"
+        required: true
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: kubeconfig
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+        run: |
+          install -m 600 /dev/null "$HOME/.kube/config"
+          echo "$KUBECONFIG_B64" | base64 -d > "$HOME/.kube/config"
+      - name: Git revert (GitOps rollback)
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: scripts/rollback.sh "$ENVIRONMENT"

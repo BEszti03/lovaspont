@@ -1,0 +1,144 @@
+name: Release and GitOps deploy
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Kiadandó verzió, pl. v0.2.0"
+        required: true
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ghcr.io/${{ github.repository }}/api
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  build-scan-push:
+    name: Build, scan, push (immutable digest)
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install scanners
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz | tar xz -C /usr/local/bin trivy
+          curl -sSfL https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz | tar xz -C /usr/local/bin syft
+      - name: Build
+        run: |
+          docker build \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=${{ steps.meta.outputs.version }}" \
+            -t "$IMAGE:${{ steps.meta.outputs.version }}" \
+            -t "$IMAGE:sha-${GITHUB_SHA::12}" .
+      - name: Security gate before publish (CRITICAL fails the build)
+        run: |
+          trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed \
+            --format json --output trivy-image.json "$IMAGE:${{ steps.meta.outputs.version }}"
+          syft image "$IMAGE:${{ steps.meta.outputs.version }}" -o spdx-json=sbom.spdx.json
+      - name: Upload release security evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-security
+          path: |
+            trivy-image.json
+            sbom.spdx.json
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login "$REGISTRY" -u "${{ github.actor }}" --password-stdin
+      - name: Push immutable tags
+        id: push
+        run: |
+          set -euo pipefail
+          docker push "$IMAGE:${{ steps.meta.outputs.version }}"
+          docker push "$IMAGE:sha-${GITHUB_SHA::12}"
+          digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE:${{ steps.meta.outputs.version }}" | cut -d@ -f2)"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+  deploy-staging:
+    name: GitOps promote to staging
+    needs: build-scan-push
+    runs-on: ubuntu-24.04
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: kubeconfig
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+        run: |
+          install -m 600 /dev/null "$HOME/.kube/config"
+          echo "$KUBECONFIG_B64" | base64 -d > "$HOME/.kube/config"
+      - name: Commit desired state (digest pinned)
+        env:
+          DIGEST: ${{ needs.build-scan-push.outputs.digest }}
+        run: |
+          python3 scripts/update-image.py deploy/overlays/staging/kustomization.yaml \
+            --new-name "$IMAGE" --digest "$DIGEST"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add deploy/overlays/staging/kustomization.yaml
+          git commit -m "release(staging): $IMAGE@$DIGEST"
+          git push origin HEAD:main
+      - name: Wait for Argo CD + health, rollback on failure
+        run: scripts/promote.sh staging "${{ needs.build-scan-push.outputs.digest }}"
+        env:
+          IMAGE: ${{ env.IMAGE }}
+
+  deploy-prod:
+    name: GitOps promote to production
+    needs: [build-scan-push, deploy-staging]
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: kubeconfig
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+        run: |
+          install -m 600 /dev/null "$HOME/.kube/config"
+          echo "$KUBECONFIG_B64" | base64 -d > "$HOME/.kube/config"
+      - name: Commit desired state (digest pinned)
+        env:
+          DIGEST: ${{ needs.build-scan-push.outputs.digest }}
+        run: |
+          python3 scripts/update-image.py deploy/overlays/production/kustomization.yaml \
+            --new-name "$IMAGE" --digest "$DIGEST"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add deploy/overlays/production/kustomization.yaml
+          git commit -m "release(production): $IMAGE@$DIGEST"
+          git push origin HEAD:main
+      - name: Wait for Argo CD + health, rollback on failure
+        run: scripts/promote.sh production "${{ needs.build-scan-push.outputs.digest }}"
+        env:
+          IMAGE: ${{ env.IMAGE }}

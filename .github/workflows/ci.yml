@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  PYTHON_VERSION: "3.12"
+  IMAGE: lovaspont/api
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check app tests alembic
+      - run: ruff format --check app tests alembic
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest tests/unit -q
+
+  integration:
+    name: Integration tests (real PostgreSQL)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lovaspont
+          POSTGRES_PASSWORD: lovaspont_dev_only
+          POSTGRES_DB: lovaspont_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lovaspont -d lovaspont_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: pytest (integration)
+        env:
+          DATABASE_URL: postgresql+psycopg://lovaspont:lovaspont_dev_only@localhost:5432/lovaspont_test
+        run: pytest tests/integration -q
+
+  e2e:
+    name: E2E user journey (compose)
+    needs: [lint, unit, integration]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Start real stack (API + PostgreSQL)
+        run: docker compose up -d --build
+      - name: Wait for health
+        run: scripts/wait-for-health.sh
+      - name: Required user journey
+        run: pytest tests/e2e -m e2e -q
+      - name: Dump container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
+
+  container-security:
+    name: Image build, SBOM and security scans
+    needs: [lint]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install pinned scanners
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C /usr/local/bin gitleaks
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz | tar xz -C /usr/local/bin trivy
+          curl -sSfL https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz | tar xz -C /usr/local/bin syft
+      - name: Secret scan (full history)
+        run: gitleaks detect --source . --no-banner --redact --exit-code 1 --config .gitleaks.toml
+      - name: Build image
+        run: docker build -t "$IMAGE:ci" .
+      - name: Filesystem scan (fails on CRITICAL)
+        run: >-
+          trivy fs --scanners vuln,misconfig,secret --severity CRITICAL
+          --exit-code 1 --ignore-unfixed --skip-dirs .git --skip-dirs .venv .
+      - name: Image scan (fails on CRITICAL)
+        run: >-
+          trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed
+          --format json --output trivy-image.json "$IMAGE:ci"
+      - name: SBOM
+        run: syft image "$IMAGE:ci" -o spdx-json=sbom.spdx.json
+      - name: Upload security artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-evidence
+          path: |
+            sbom.spdx.json
+            trivy-image.json
+          retention-days: 14
+
+  ci-ok:
+    name: CI required
+    if: always()
+    needs: [lint, unit, integration, e2e, container-security]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail unless every required job succeeded
+        run: |
+          [ "${{ needs.lint.result }}" = "success" ]
+          [ "${{ needs.unit.result }}" = "success" ]
+          [ "${{ needs.integration.result }}" = "success" ]
+          [ "${{ needs.e2e.result }}" = "success" ]
+          [ "${{ needs.container-security.result }}" = "success" ]
