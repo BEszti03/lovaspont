@@ -11,7 +11,7 @@ TARGET_DB="${TARGET_DB:-lovaspont_restore}"
 START="$(date +%s)"
 
 echo "restore start: $(date -Is)"
-read -r HORSES INSTRUCTORS BOOKINGS < <(
+IFS="|" read -r HORSES INSTRUCTORS BOOKINGS < <(
   docker compose exec -T db psql -U "$PG_USER" -d "$PG_DB" -tAc \
     "SELECT (SELECT count(*) FROM horses), (SELECT count(*) FROM instructors), (SELECT count(*) FROM bookings)"
 )
@@ -23,7 +23,7 @@ docker compose exec -T db psql -U "$PG_USER" -d postgres -v ON_ERROR_STOP=1 \
 
 docker compose exec -T db pg_restore -U "$PG_USER" -d "$TARGET_DB" --no-owner --no-privileges < "$DUMP"
 
-read -r R_HORSES R_INSTRUCTORS R_BOOKINGS < <(
+IFS="|" read -r R_HORSES R_INSTRUCTORS R_BOOKINGS < <(
   docker compose exec -T db psql -U "$PG_USER" -d "$TARGET_DB" -tAc \
     "SELECT (SELECT count(*) FROM horses), (SELECT count(*) FROM instructors), (SELECT count(*) FROM bookings)"
 )

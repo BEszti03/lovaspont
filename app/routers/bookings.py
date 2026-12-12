@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -27,9 +27,18 @@ router = APIRouter(tags=["bookings"])
 )
 def create(
     payload: BookingCreate,
+    request: Request,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> BookingOut:
+    if settings.enable_fault_injection and request.headers.get("x-fault-inject") == "500":
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "code": "injected_fault",
+                "message": "Szándékos hiba SLO-riasztás teszteléséhez.",
+            },
+        )
     try:
         booking = create_booking(db, payload, settings)
     except InvalidBooking as exc:

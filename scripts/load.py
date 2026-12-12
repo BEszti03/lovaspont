@@ -7,6 +7,7 @@ import os
 import random
 import sys
 import threading
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -70,13 +71,17 @@ def main() -> int:
             list(pool.map(send, jobs))
             list(pool.map(lambda _: read(), range(80)))
 
-        # Szándékos 5xx: riasztás- és rollback-teszt. Csak staging/dev környezetben engedélyezett.
+        # Szándékos 5xx a POST /bookings végponton: ez rontja a foglalási SLO-t.
+        # Csak staging/dev környezetben engedélyezett (ENABLE_FAULT_INJECTION).
+        # Az első hiba után megvárjuk a következő scrape-et, különben a Prometheus
+        # csak a létrejött számlálót látná, növekedés nélkül.
         faults = 0
-        for _ in range(5):
-            response = client.post("/debug/fail")
+        for index in range(40):
+            response = client.post("/bookings", json=jobs[0], headers={"x-fault-inject": "500"})
             if response.status_code == 500:
                 faults += 1
-        counters["POST /debug/fail 500"] = faults
+            time.sleep(12 if index == 0 else 0.5)
+        counters["POST /bookings 500 (injected)"] = faults
 
     for key in sorted(counters):
         print(f"{key}: {counters[key]}")

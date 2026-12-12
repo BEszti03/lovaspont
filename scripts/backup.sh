@@ -9,7 +9,7 @@ DUMP="backups/lovaspont-${STAMP}.dump"
 mkdir -p backups
 
 echo "backup start: $(date -Is)"
-read -r HORSES INSTRUCTORS BOOKINGS < <(
+IFS="|" read -r HORSES INSTRUCTORS BOOKINGS < <(
   docker compose exec -T db psql -U "$PG_USER" -d "$PG_DB" -tAc \
     "SELECT (SELECT count(*) FROM horses), (SELECT count(*) FROM instructors), (SELECT count(*) FROM bookings)"
 )
