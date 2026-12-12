@@ -9,4 +9,3 @@ resources:
   - postgres-statefulset.yaml
   - postgres-service.yaml
   - pdb.yaml
-  - backup-cronjob.yaml
