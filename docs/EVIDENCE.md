@@ -201,7 +201,7 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
 
 ## 4. AI-audit
 
-[`AI_AUDIT.md`](AI_AUDIT.md) 10 bejegyzést tartalmaz, ebből 6
+[`AI_AUDIT.md`](AI_AUDIT.md) 10 bejegyzést tartalmaz, ebből 7
 elutasított/módosított javaslat. Minden bejegyzésnél szerepel a javaslat, a
 döntés, az indok és a bizonyíték (commit, fájl, teszt vagy scan).
 

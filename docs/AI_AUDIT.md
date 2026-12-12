@@ -198,4 +198,4 @@ pull esetén a digest a helyes, platformfüggetlen azonosító.
 | 9 | digest pinning | elfogadva |
 | 10 | digest-only helyi kind deploy | elutasítva |
 
-A napló 10 bejegyzést tartalmaz, ebből 6 elutasított/módosított javaslat.
+A napló 10 bejegyzést tartalmaz, ebből 7 elutasított/módosított javaslat.
