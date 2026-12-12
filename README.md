@@ -128,10 +128,12 @@ A GitHub Actions workflow-k a `.github/workflows/` alatt vannak:
   előtt, staging → production GitOps promóció, health gate, hiba esetén rollback;
 - `rollback.yml`: manuális, Git-revert alapú rollback.
 
-A repó minden base image-et tag + digest kombinációval rögzít, a deploy pedig
-`sha-<commit>` taget használ (`latest` sehol). A secret-scan a teljes
-Git-történetet vizsgálja; a megtalált valódi secret vagy CRITICAL sebezhetőség
-megbuktatja a buildet. Bizonyítékok: [`evidence/09-security-scan.log`](evidence/09-security-scan.log),
+Az alkalmazás és a támogató szolgáltatások base image-ei tag + digest
+kombinációval rögzítettek, a deploy pedig commit-sha taget használ (`latest`
+sehol). A secret-scan a teljes Git-történetet vizsgálja; a megtalált valódi
+secret vagy CRITICAL sebezhetőség megbuktatja a buildet. A scanekhez
+`gitleaks 8.30.1`, `trivy 0.77.0` és `syft 1.57.2` szükséges (a CI ezeket
+pineli); ezek nélkül a `make test` és a compose út továbbra is működik. Bizonyítékok: [`evidence/09-security-scan.log`](evidence/09-security-scan.log),
 [`evidence/10-secret-scan-red-run.log`](evidence/10-secret-scan-red-run.log),
 [`evidence/10b-trivy-critical-red-run.log`](evidence/10b-trivy-critical-red-run.log),
 [`evidence/sbom.spdx.json`](evidence/sbom.spdx.json).
@@ -144,6 +146,8 @@ megbuktatja a buildet. Bizonyítékok: [`evidence/09-security-scan.log`](evidenc
 
 A helyi fejlesztés **Docker Compose**, a szállítási bizonyíték **kind +
 Argo CD + Kustomize**, a környezet pedig **Terraform** leírásából épül.
+A delivery útvonalhoz `kind >= 0.26`, `kubectl` és `terraform >= 1.6`
+szükséges; az Argo CD-t a bootstrap script telepíti.
 
 ```bash
 # 1) kind klaszter + Argo CD (pinelt verzió)
