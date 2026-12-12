@@ -5,7 +5,7 @@ BIN := $(VENV)/bin
 COMPOSE ?= docker compose
 TEST_DATABASE_URL ?= postgresql+psycopg://lovaspont:lovaspont_dev_only@localhost:5432/lovaspont_test
 
-.PHONY: help venv lint format test test-unit test-integration test-e2e up down logs backup restore security ci image deploy
+.PHONY: help venv lint format test test-unit test-integration test-e2e up down logs backup restore security ci image deploy bootstrap
 
 help:
 	@echo "make venv             – virtuális környezet + függőségek"
@@ -80,3 +80,6 @@ ci: lint test
 deploy:
 	scripts/deploy.sh staging
 	scripts/deploy.sh production
+
+bootstrap:
+	REPO_URL=$${REPO_URL:?Add meg a REPO_URL-t} scripts/bootstrap-all.sh

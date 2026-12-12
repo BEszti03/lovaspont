@@ -150,18 +150,14 @@ A delivery útvonalhoz `kind >= 0.26`, `kubectl` és `terraform >= 1.6`
 szükséges; az Argo CD-t a bootstrap script telepíti.
 
 ```bash
-# 1) kind klaszter + Argo CD (pinelt verzió)
-scripts/bootstrap-cluster.sh
+# egy paranccsal: kind + Argo CD + kezdő image + Terraform + Argo appök
+REPO_URL=git://.../lovaspont.git make bootstrap
 
-# 2) a klaszterből elérhető Git remote megadása után:
-REPO_URL=git://.../lovaspont.git KUBE_CONTEXT=kind-lovaspont \
-  scripts/bootstrap-gitops.sh
-
-# 3) image build + kind load + Git commit + Argo sync + health gate
+# későbbi kiadás: build + kind load + Git commit + Argo sync + health gate
 KIND_CLUSTER=lovaspont scripts/deploy.sh staging
 KIND_CLUSTER=lovaspont SKIP_BUILD=1 scripts/deploy.sh production <tag>
 
-# 4) szándékosan hibás release észlelése és automatikus rollback
+# szándékosan hibás release észlelése és automatikus rollback
 scripts/demo-rollback.sh
 ```
 
