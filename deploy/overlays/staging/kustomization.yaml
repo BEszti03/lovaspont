@@ -12,7 +12,7 @@ replicas:
 
 images:
   - name: lovaspont/api
-    newTag: sha-missing-1797110197
+    newTag: 08991b62aba2
 
 patches:
   - path: config-patch.yaml
