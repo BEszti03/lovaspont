@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["B008", "S101", "S105", "S106"]  # FastAPI Depends, assert, teszt/dummy jelszavak
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311"]
+"alembic/**" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not e2e'"
+markers = [
+    "e2e: valódi HTTP-t használó end-to-end teszt (futó API szükséges)",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:starlette.*",
+]

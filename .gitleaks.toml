@@ -1,0 +1,19 @@
+title = "LovasPont gitleaks konfiguráció"
+
+[extend]
+useDefault = true
+
+# A repositoryban csak dokumentált, nyilvánvalóan hamis fejlesztői értékek
+# szerepelnek. A valódi titkokat a .env (gitignore) vagy külső secret store
+# tartalmazza. Az allowlist kizárólag ezekre a konkrét értékekre vonatkozik.
+[[allowlists]]
+description = "Helyi fejlesztői, nem valódi jelszavak"
+regexTarget = "match"
+regexes = [
+  '''lovaspont_dev_only''',
+  '''lovaspont-dev-only-not-a-real-secret''',
+]
+
+[[allowlists]]
+description = "Példa környezeti fájl"
+paths = ['''\.env\.example$''']
