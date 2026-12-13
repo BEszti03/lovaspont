@@ -1,6 +1,7 @@
 # LovasPont
 
 [![CI](https://github.com/BEszti03/lovaspont/actions/workflows/ci.yml/badge.svg)](https://github.com/BEszti03/lovaspont/actions/workflows/ci.yml)
+[![Release](https://github.com/BEszti03/lovaspont/actions/workflows/release.yml/badge.svg)](https://github.com/BEszti03/lovaspont/actions/workflows/release.yml)
 
 Istálló- és lovaglóóra-foglaló rendszer, amelynek a hangsúlya nem az üzleti
 logikán, hanem a **reprodukálható szállítási és üzemeltetési folyamaton** van:
@@ -148,6 +149,9 @@ A repó: <https://github.com/BEszti03/lovaspont>.
 Zöld CI-futás: <https://github.com/BEszti03/lovaspont/actions/runs/49122163665>.
 Szándékosan piros (elutasított) PR-futás:
 <https://github.com/BEszti03/lovaspont/actions/runs/49122474955>.
+Release (GHCR push): <https://github.com/BEszti03/lovaspont/actions/runs/49123197102>
+— `ghcr.io/beszti03/lovaspont/api:v0.1.0`, digest
+`sha256:ef32e02bbc...` ([`evidence/25-ghcr-release.txt`](evidence/25-ghcr-release.txt)).
 A `main` ágon a `CI required` check kötelező, a force push és a törlés
 tiltott; az alkalmazott beállítás exportja:
 [`evidence/24-branch-protection-applied.json`](evidence/24-branch-protection-applied.json).
