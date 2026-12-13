@@ -74,6 +74,9 @@ jobs:
   deploy-staging:
     name: GitOps promote to staging
     needs: build-scan-push
+    # A deploy ágak csak akkor futnak, ha a klaszter-hozzáférés be van
+    # állítva. A build/push/scan így önmagában is zölden lefut.
+    if: vars.ENABLE_GITOPS_DEPLOY == 'true'
     runs-on: ubuntu-24.04
     environment: staging
     steps:
@@ -111,6 +114,7 @@ jobs:
   deploy-prod:
     name: GitOps promote to production
     needs: [build-scan-push, deploy-staging]
+    if: vars.ENABLE_GITOPS_DEPLOY == 'true'
     runs-on: ubuntu-24.04
     environment: production
     steps:
