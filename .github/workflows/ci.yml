@@ -127,7 +127,7 @@ jobs:
           trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed
           --format json --output trivy-image.json "$IMAGE:ci"
       - name: SBOM
-        run: syft image "$IMAGE:ci" -o spdx-json=sbom.spdx.json
+        run: syft scan "$IMAGE:ci" -o spdx-json=sbom.spdx.json
       - name: Upload security artifacts
         if: always()
         uses: actions/upload-artifact@v4
