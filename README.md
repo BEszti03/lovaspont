@@ -1,5 +1,7 @@
 # LovasPont
 
+[![CI](https://github.com/BEszti03/lovaspont/actions/workflows/ci.yml/badge.svg)](https://github.com/BEszti03/lovaspont/actions/workflows/ci.yml)
+
 Istálló- és lovaglóóra-foglaló rendszer, amelynek a hangsúlya nem az üzleti
 logikán, hanem a **reprodukálható szállítási és üzemeltetési folyamaton** van:
 konténerizált alkalmazás, valódi PostgreSQL, automatizált tesztek, CI,
@@ -17,7 +19,7 @@ AI-használat: [`docs/AI_AUDIT.md`](docs/AI_AUDIT.md).
 Előfeltétel: Docker Engine és Docker Compose v2. Nem kell Python a futtatáshoz.
 
 ```bash
-git clone <repository-url> lovaspont
+git clone https://github.com/BEszti03/lovaspont.git lovaspont
 cd lovaspont
 
 docker compose up -d --build
@@ -142,9 +144,13 @@ pineli); ezek nélkül a `make test` és a compose út továbbra is működik. B
 [`evidence/10b-trivy-critical-red-run.log`](evidence/10b-trivy-critical-red-run.log),
 [`evidence/sbom.spdx.json`](evidence/sbom.spdx.json).
 
-> A repó egyelőre nem publikus GitHub remote-on van, ezért a workflow-k
-> valódi GitHub-futáslinkjei nem szerepelnek itt. A workflow-k és a lokális
-> megfelelőjük bizonyítékai a `docs/EVIDENCE.md`-ben találhatók.
+A repó: <https://github.com/BEszti03/lovaspont>.
+Zöld CI-futás: <https://github.com/BEszti03/lovaspont/actions/runs/49122163665>.
+Szándékosan piros (elutasított) PR-futás:
+<https://github.com/BEszti03/lovaspont/actions/runs/49122474955>.
+A `main` ágon a `CI required` check kötelező, a force push és a törlés
+tiltott; az alkalmazott beállítás exportja:
+[`evidence/24-branch-protection-applied.json`](evidence/24-branch-protection-applied.json).
 
 ## Deployment, GitOps, IaC
 

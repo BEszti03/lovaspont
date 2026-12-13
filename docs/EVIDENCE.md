@@ -12,11 +12,14 @@ vannak, a hivatkozott commitok a Git-történetben.
 - **Deployolt image:** `lovaspont/api:1afc2f2`, digest
   `sha256:cb16b5166bc7d9f4821a4a442dafd8b919a190e6bdb1e706646bbeb0924c3550`
   ([`11-image-digest.txt`](../evidence/11-image-digest.txt))
-- **GitHub publikálás:** a felhasználó kérésére a repó egyelőre nem publikus
-  GitHub remote-on van, ezért GitHub-futáslinkek helyett a **hasonló
-  parancsok lokális futtatásának naplói** szerepelnek. A workflow-k a
-  `.github/workflows/` alatt készen állnak; publikálás után a futáslinkek
-  pótolhatók, a beállítás [`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md).
+- **GitHub repository:** <https://github.com/BEszti03/lovaspont>
+- **Zöld CI-futás:** <https://github.com/BEszti03/lovaspont/actions/runs/49122163665>
+- **Szándékosan piros PR-futás:**
+  <https://github.com/BEszti03/lovaspont/actions/runs/49122474955>
+  (a PR-t nem merge-eltük; a `CI required` check elutasította)
+- **Branch protection:** alkalmazva a `main` ágra, export:
+  [`24-branch-protection-applied.json`](../evidence/24-branch-protection-applied.json)
+  (részletek: [`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md)).
 
 ## Összefoglaló ponttérkép
 
@@ -78,19 +81,28 @@ A [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) lépései:
 
 A lokális megfelelő teljes zöld futása:
 [`07-ci-local.log`](../evidence/07-ci-local.log). Ebben a lint, a 8 unit,
-a 9 integrációs és az 1 E2E teszt, valamint a security scan is sikeres.
+a 10 integrációs és az 1 E2E teszt, valamint a security scan is sikeres.
 A kötelező felhasználói út külön naplója:
 [`05-e2e-test.log`](../evidence/05-e2e-test.log).
 
-**Szándékosan piros futás:** a 30 perces szünet határát elrontva a unit teszt
-elbukott, majd a kód visszaállt:
-[`06-red-run.log`](../evidence/06-red-run.log) (`1 failed, 7 passed`,
-exit 1). Ez bizonyítja, hogy a teszt nem mindig zöld.
+**GitHub-hosted zöld futás:** <https://github.com/BEszti03/lovaspont/actions/runs/49122163665>
+(a lint, unit, integráció, E2E, security és `CI required` job is zöld).
+A korábbi, Syft-szintaxis hibát találó piros futás:
+<https://github.com/BEszti03/lovaspont/actions/runs/49121910602>.
 
-**Branch protection:** [`branch-protection.json`](branch-protection.json) és
-[`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md). A `CI required` check
-kötelező, 1 review, force push tiltva. GitHub-oldali screenshot nincs, mert
-a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
+**Szándékosan piros futás:** egy külön PR-branchben elrontott unit teszt:
+<https://github.com/BEszti03/lovaspont/actions/runs/49122474955>
+(`Unit tests` és `CI required` failure). A PR-t nem merge-eltük, így a
+`main` zöld maradt. Helyi, azonnal reprodukálható piros futás:
+[`06-red-run.log`](../evidence/06-red-run.log) (`1 failed, 7 passed`,
+exit 1).
+
+**Branch protection:** alkalmazva a GitHubon. A `CI required` check
+kötelező, PR szükséges (0 jóváhagyó review, mert egyéni projekt), force push
+és branch törlés tiltott, adminokra is érvényes. Export:
+[`24-branch-protection-applied.json`](../evidence/24-branch-protection-applied.json),
+konfiguráció: [`branch-protection.json`](branch-protection.json),
+leírás: [`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md).
 
 ### 2.2 Artifact és security
 
