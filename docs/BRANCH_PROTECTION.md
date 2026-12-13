@@ -2,7 +2,7 @@
 
 A `main` ágra a következő szabály vonatkozik (a repó publikálása után):
 
-- a `CI / CI required` (`ci-ok`) check kötelező és zöld kell legyen;
+- a `CI required` (`ci-ok`) check kötelező és zöld kell legyen;
 - legalább 1 jóváhagyó review szükséges PR-hez;
 - force push és branch törlés tiltott;
 - adminokra is érvényes.

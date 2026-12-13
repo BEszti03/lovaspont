@@ -88,7 +88,7 @@ elbukott, majd a kód visszaállt:
 exit 1). Ez bizonyítja, hogy a teszt nem mindig zöld.
 
 **Branch protection:** [`branch-protection.json`](branch-protection.json) és
-[`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md). A `CI / CI required` check
+[`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md). A `CI required` check
 kötelező, 1 review, force push tiltva. GitHub-oldali screenshot nincs, mert
 a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
 
