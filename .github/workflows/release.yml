@@ -36,6 +36,8 @@ jobs:
           else
             echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           fi
+      - name: Lowercase the registry image name
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
       - name: Install scanners
         run: |
           set -euo pipefail
@@ -88,6 +90,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - name: Lowercase the registry image name
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
       - name: kubeconfig
         env:
           KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
@@ -126,6 +130,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - name: Lowercase the registry image name
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
       - name: kubeconfig
         env:
           KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
