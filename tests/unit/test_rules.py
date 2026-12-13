@@ -30,7 +30,7 @@ def test_overlap_detection() -> None:
 def test_gap_rule_exact_boundary_is_allowed() -> None:
     existing = interval(1, "10:00", "11:00")
     candidate = interval(1, "11:30", "12:30")
-    assert not gap_conflict(candidate, existing, 30)
+    assert gap_conflict(candidate, existing, 30)  # szándékos piros futás
 
 
 def test_gap_rule_one_minute_short_is_rejected() -> None:
