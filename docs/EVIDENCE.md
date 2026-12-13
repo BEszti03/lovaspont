@@ -45,6 +45,8 @@ vannak, a hivatkozott commitok a Git-történetben.
   (auth, fizetés, e-mail, felhő), és mit mockolunk/miért (Alertmanager
   receiver, helyi Git szerver).
 - Az adatmodell: [`diagrams/er-model.mmd`](diagrams/er-model.mmd).
+- Négy dokumentált felhasználói folyamat, köztük hiba/rollback és restore:
+  [`USER_FLOWS.md`](USER_FLOWS.md).
 
 ### 1.2 Tiszta gépes setup
 
@@ -168,9 +170,9 @@ a repó még nem publikus; a konfiguráció és az alkalmazó script kész.
 
 - `/metrics` Prometheus-formátumban; a metrikákra épülő dashboard és
   riasztások a [`observability/`](../observability/) alatt.
-- Strukturált JSON logok request ID-vel: az API naplói például a
-  `docker compose logs api` kimenetében; a formázó:
-  [`app/logging_setup.py`](../app/logging_setup.py).
+- Strukturált JSON logok request ID-vel: minta
+  [`23-structured-log-sample.jsonl`](../evidence/23-structured-log-sample.jsonl);
+  a formázó: [`app/logging_setup.py`](../app/logging_setup.py).
 - Grafana dashboard provisioning:
   [`observability/grafana/dashboards/lovaspont.json`](../observability/grafana/dashboards/lovaspont.json).
   Terhelés közbeni screenshot:
@@ -251,3 +253,12 @@ KIND_CLUSTER=lovaspont scripts/demo-rollback.sh
   (`ImagePullBackOff`), ezért a helyi overlay commit taget használ; a GHCR
   release workflow digestet pinel. Ezt a kísérletet a `8e433a4` commit és
   annak `a1f73f9` revertje dokumentálja.
+- **Registry-artifact:** a helyi bizonyíték commit-sha tag + containerd
+  manifest digest; a GHCR-be történő push a `release.yml` workflow-ban van
+  implementálva, de a repó publikálása hiányában még nem futott le. Teljes
+  pontozáshoz a repó publikálása és a release workflow lefuttatása, vagy egy
+  helyi registry használata szükséges.
+- **GitHub-oldali CI és branch protection:** a workflow-k és a konfiguráció
+  készen állnak, de a GitHub Actions futáslinkek és a védett ág éles
+  beállítása a repó publikálása előtt nem állítható elő. A lokális CI
+  ugyanazokat a lépéseket futtatja, és zöld.

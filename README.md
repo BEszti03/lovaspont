@@ -8,6 +8,7 @@ kiadás, rollback, metrikák, SLO-riasztás, mentés és kipróbált visszaáll�
 
 A részletes rendszerhatár és döntések: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).  
 Bizonyítékok pontozási szempontonként: [`docs/EVIDENCE.md`](docs/EVIDENCE.md).  
+Felhasználói folyamatok: [`docs/USER_FLOWS.md`](docs/USER_FLOWS.md).  
 Üzemeltetési lépések: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).  
 AI-használat: [`docs/AI_AUDIT.md`](docs/AI_AUDIT.md).
 
@@ -116,6 +117,9 @@ A tesztek három szinten futnak:
 - **unit**: tiszta szabályfüggvények (átfedés, 30 perces határ, napi limit);
 - **integráció**: valódi PostgreSQL, migráció, API és párhuzamosság;
 - **E2E**: a 4. pont felhasználói útja valódi HTTP-n és futó konténeren.
+
+A négy dokumentált folyamat (foglalás, ütközés, törlés, hiba/rollback és
+restore): [`docs/USER_FLOWS.md`](docs/USER_FLOWS.md).
 
 ## CI/CD és biztonság
 
