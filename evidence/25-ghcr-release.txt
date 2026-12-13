@@ -1,0 +1,15 @@
+# GHCR release artifact
+date: 2026-12-13T15:44:53+01:00
+workflow run: https://github.com/BEszti03/lovaspont/actions/runs/49123197102
+result: success (build/scan/push); GitOps deploy jobs skipped (ENABLE_GITOPS_DEPLOY not set)
+
+image: ghcr.io/beszti03/lovaspont/api:v0.1.0
+image: ghcr.io/beszti03/lovaspont/api:sha-4eee08231eb5
+digest: sha256:ef32e02bbc4845391fe42144eb2265140008416c2c42aef6a684763b31060037
+
+The digest line from the GitHub Actions push log:
+sha-4eee08231eb5: digest: sha256:ef32e02bbc4845391fe42144eb2265140008416c2c42aef6a684763b31060037 size: 2408
+
+The deploy jobs need KUBECONFIG_B64 and GITOPS_TOKEN secrets plus the
+ENABLE_GITOPS_DEPLOY=true repository variable; they are intentionally not
+configured for the GitHub-hosted runner because the live kind cluster is local.

@@ -17,6 +17,10 @@ vannak, a hivatkozott commitok a Git-történetben.
 - **Szándékosan piros PR-futás:**
   <https://github.com/BEszti03/lovaspont/actions/runs/49122474955>
   (a PR-t nem merge-eltük; a `CI required` check elutasította)
+- **Release (GHCR push) futás:**
+  <https://github.com/BEszti03/lovaspont/actions/runs/49123197102>
+  — image: `ghcr.io/beszti03/lovaspont/api:v0.1.0`, digest
+  `sha256:ef32e02bbc4845391fe42144eb2265140008416c2c42aef6a684763b31060037`
 - **Branch protection:** alkalmazva a `main` ágra, export:
   [`24-branch-protection-applied.json`](../evidence/24-branch-protection-applied.json)
   (részletek: [`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md)).
@@ -110,7 +114,12 @@ leírás: [`BRANCH_PROTECTION.md`](BRANCH_PROTECTION.md).
   image-ek tag + digest formában rögzítettek a `Dockerfile`-ban és a
   compose/manifestekben.
 - A release workflow GHCR-be pushol, és a **digestet** írja a deploy
-  overlaybe; `latest` sehol nincs.
+  overlaybe; `latest` sehol nincs. A release futás sikeres volt:
+  <https://github.com/BEszti03/lovaspont/actions/runs/49123197102>.
+  Pusholt artifact: `ghcr.io/beszti03/lovaspont/api:v0.1.0` és
+  `:sha-4eee08231eb5`, digest
+  `sha256:ef32e02bbc4845391fe42144eb2265140008416c2c42aef6a684763b31060037`
+  ([`25-ghcr-release.txt`](../evidence/25-ghcr-release.txt)).
 - Image digest bizonyíték: [`11-image-digest.txt`](../evidence/11-image-digest.txt)
   (Docker image ID + containerd manifest digest `sha256:cb16b516...`).
 - SBOM: [`sbom.spdx.json`](../evidence/sbom.spdx.json) (Syft, SPDX 2.3).
@@ -265,12 +274,13 @@ KIND_CLUSTER=lovaspont scripts/demo-rollback.sh
   (`ImagePullBackOff`), ezért a helyi overlay commit taget használ; a GHCR
   release workflow digestet pinel. Ezt a kísérletet a `8e433a4` commit és
   annak `a1f73f9` revertje dokumentálja.
-- **Registry-artifact:** a helyi bizonyíték commit-sha tag + containerd
-  manifest digest; a GHCR-be történő push a `release.yml` workflow-ban van
-  implementálva, de a repó publikálása hiányában még nem futott le. Teljes
-  pontozáshoz a repó publikálása és a release workflow lefuttatása, vagy egy
-  helyi registry használata szükséges.
-- **GitHub-oldali CI és branch protection:** a workflow-k és a konfiguráció
-  készen állnak, de a GitHub Actions futáslinkek és a védett ág éles
-  beállítása a repó publikálása előtt nem állítható elő. A lokális CI
-  ugyanazokat a lépéseket futtatja, és zöld.
+- **GitHub-oldali deploy:** a release workflow deploy jobjai szándékosan
+  `ENABLE_GITOPS_DEPLOY=true` mögé vannak kapuzva, mert a GitHub-hosted
+  runner nem éri el a helyi kind klasztert. A valódi kétkörnyezetes deploy,
+  health check és rollback a helyi kind + Argo CD útvonalon bizonyított
+  (`12–14` naplók); a klaszter-hozzáférés beállítása után ugyanazok a
+  scriptek futnának a GitHubon is.
+- **GHCR package láthatóság:** az artifact push bizonyított; ha a tanárnak
+  névtelenül is látnia kell, a package visibility-t a GitHub Packages
+  beállításban public-ra kell állítani (a repó public, a package alapból
+  privát lehet).
